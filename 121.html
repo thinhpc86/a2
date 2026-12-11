@@ -1,0 +1,1641 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Trọn Bộ Câu 121–134 · Anthropic CCA-F Practice Set (Lesson 7)</title>
+<style>
+    :root {
+        --bg: #f4f6f9;
+        --card-bg: #ffffff;
+        --text: #1e293b;
+        --muted: #64748b;
+        --border: #e2e8f0;
+        --primary: #2563eb;
+        --primary-soft: #eff6ff;
+        --success: #15803d;
+        --success-bg: #f0fdf4;
+        --success-border: #86efac;
+        --danger: #b91c1c;
+        --danger-bg: #fef2f2;
+        --danger-border: #fca5a5;
+    }
+    * { box-sizing: border-box; }
+    body {
+        margin: 0;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        line-height: 1.6;
+    }
+    .container {
+        max-width: 980px;
+        margin: 0 auto;
+        padding: 24px 16px 64px;
+    }
+    header.hero {
+        background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+        color: #fff;
+        padding: 28px 24px;
+        border-radius: 14px;
+        margin-bottom: 20px;
+        box-shadow: 0 4px 14px rgba(15, 23, 42, 0.12);
+    }
+    header.hero h1 {
+        margin: 0 0 8px;
+        font-size: 1.55rem;
+        line-height: 1.3;
+    }
+    header.hero p {
+        margin: 0;
+        color: #cbd5e1;
+        font-size: 0.95rem;
+    }
+    .complete-banner {
+        background: var(--success-bg);
+        border: 1px solid var(--success-border);
+        color: var(--success);
+        padding: 13px 18px;
+        border-radius: 10px;
+        margin-bottom: 20px;
+        font-size: 0.92rem;
+    }
+    .toolbar {
+        background: var(--card-bg);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 16px;
+        margin-bottom: 20px;
+        position: sticky;
+        top: 10px;
+        z-index: 20;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+    }
+    .toolbar-top {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 12px;
+    }
+    .search-input {
+        flex: 1 1 260px;
+        padding: 9px 14px;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        font-size: 0.92rem;
+    }
+    .toolbar-btns {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+    .btn {
+        padding: 8px 13px;
+        border-radius: 8px;
+        border: 1px solid var(--border);
+        background: #fff;
+        color: var(--text);
+        font-size: 0.86rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.15s;
+    }
+    .btn:hover {
+        background: #f8fafc;
+        border-color: #cbd5e1;
+    }
+    .btn-primary {
+        background: var(--primary);
+        color: #fff;
+        border-color: var(--primary);
+    }
+    .btn-primary:hover {
+        background: #1d4ed8;
+    }
+    .stats-bar {
+        font-size: 0.88rem;
+        color: var(--muted);
+        margin-bottom: 10px;
+    }
+    .nav-grid {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+    }
+    .nav-chip {
+        text-decoration: none;
+        font-size: 0.8rem;
+        font-weight: 600;
+        padding: 4px 10px;
+        border-radius: 6px;
+        background: #f1f5f9;
+        color: #334155;
+        border: 1px solid transparent;
+    }
+    .nav-chip:hover {
+        border-color: var(--primary);
+        color: var(--primary);
+    }
+    .nav-chip.done-correct {
+        background: var(--success-bg);
+        color: var(--success);
+        border-color: var(--success-border);
+    }
+    .nav-chip.done-wrong {
+        background: var(--danger-bg);
+        color: var(--danger);
+        border-color: var(--danger-border);
+    }
+    .question-card {
+        background: var(--card-bg);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 22px;
+        margin-bottom: 20px;
+        box-shadow: 0 1px 4px rgba(0,0,0,0.03);
+        scroll-margin-top: 155px;
+    }
+    .card-header {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: 8px;
+        padding-bottom: 12px;
+        margin-bottom: 14px;
+        border-bottom: 1px solid var(--border);
+    }
+    .q-meta {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px;
+    }
+    .q-number {
+        background: #0f172a;
+        color: #fff;
+        font-weight: 700;
+        font-size: 0.88rem;
+        padding: 3px 10px;
+        border-radius: 6px;
+    }
+    .q-sub {
+        font-size: 0.82rem;
+        color: var(--muted);
+        background: #f1f5f9;
+        padding: 3px 8px;
+        border-radius: 6px;
+    }
+    .q-topic {
+        font-size: 0.82rem;
+        font-weight: 600;
+        color: var(--primary);
+        background: var(--primary-soft);
+        padding: 3px 10px;
+        border-radius: 6px;
+    }
+    .status-pill {
+        font-size: 0.8rem;
+        font-weight: 600;
+        padding: 3px 10px;
+        border-radius: 999px;
+        background: #f1f5f9;
+        color: var(--muted);
+    }
+    .status-pill.correct {
+        background: var(--success-bg);
+        color: var(--success);
+    }
+    .status-pill.wrong {
+        background: var(--danger-bg);
+        color: var(--danger);
+    }
+    .en-question {
+        font-size: 0.98rem;
+        color: #0f172a;
+        margin-bottom: 16px;
+    }
+    .options-list {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        margin-bottom: 16px;
+    }
+    .option-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        padding: 12px 14px;
+        border: 1.5px solid var(--border);
+        border-radius: 10px;
+        cursor: pointer;
+        transition: all 0.15s;
+        background: #fff;
+    }
+    .option-item:hover {
+        border-color: #93c5fd;
+        background: #f8fafc;
+    }
+    .option-item input[type="radio"] {
+        display: none;
+    }
+    .opt-badge {
+        flex: 0 0 28px;
+        height: 28px;
+        border-radius: 6px;
+        background: #f1f5f9;
+        color: #334155;
+        font-weight: 700;
+        font-size: 0.88rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-top: 1px;
+    }
+    .opt-text {
+        font-size: 0.94rem;
+        color: #1e293b;
+    }
+    .option-item.selected-correct {
+        border-color: var(--success-border);
+        background: var(--success-bg);
+    }
+    .option-item.selected-correct .opt-badge {
+        background: var(--success);
+        color: #fff;
+    }
+    .option-item.selected-wrong {
+        border-color: var(--danger-border);
+        background: var(--danger-bg);
+    }
+    .option-item.selected-wrong .opt-badge {
+        background: var(--danger);
+        color: #fff;
+    }
+    .option-item.reveal-correct {
+        border-color: var(--success-border);
+        background: var(--success-bg);
+    }
+    .option-item.reveal-correct .opt-badge {
+        background: var(--success);
+        color: #fff;
+    }
+    .card-actions {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 12px;
+    }
+    .btn-toggle {
+        background: var(--primary-soft);
+        color: var(--primary);
+        border: 1px solid #bfdbfe;
+        padding: 8px 14px;
+        border-radius: 8px;
+        font-weight: 600;
+        font-size: 0.88rem;
+        cursor: pointer;
+    }
+    .btn-toggle:hover {
+        background: #dbeafe;
+    }
+    .quick-feedback {
+        font-size: 0.88rem;
+        font-weight: 600;
+    }
+    .answer-panel {
+        margin-top: 16px;
+        padding: 18px;
+        background: #f8fafc;
+        border: 1px solid var(--border);
+        border-radius: 10px;
+    }
+    .answer-banner {
+        background: var(--success-bg);
+        border: 1px solid var(--success-border);
+        color: var(--success);
+        padding: 10px 14px;
+        border-radius: 8px;
+        font-size: 0.96rem;
+        margin-bottom: 14px;
+    }
+    .explain-block {
+        margin-bottom: 14px;
+    }
+    .explain-block:last-child {
+        margin-bottom: 0;
+    }
+    .explain-block h4 {
+        margin: 0 0 6px;
+        font-size: 0.92rem;
+        color: #0f172a;
+    }
+    .explain-block p {
+        margin: 0;
+        font-size: 0.91rem;
+        color: #334155;
+    }
+    .vi-options-list, .wrong-list {
+        margin: 0;
+        padding-left: 20px;
+        font-size: 0.91rem;
+        color: #334155;
+    }
+    .vi-options-list li, .wrong-list li {
+        margin-bottom: 6px;
+    }
+    .vi-opt-correct {
+        color: var(--success);
+        font-weight: 600;
+    }
+    .tag-correct {
+        display: inline-block;
+        background: var(--success);
+        color: #fff;
+        font-size: 0.74rem;
+        padding: 1px 7px;
+        border-radius: 4px;
+        margin-left: 6px;
+    }
+    footer {
+        text-align: center;
+        color: var(--muted);
+        font-size: 0.85rem;
+        margin-top: 32px;
+    }
+</style>
+</head>
+<body>
+<div class="container">
+    <header class="hero">
+        <h1>Trọn Bộ 14 Câu Hỏi Luyện Tập Anthropic CCA-F (Câu 121–134)</h1>
+        <p>Bộ đề Lesson 7 (1/14 – 14/14) · Tự chấm điểm tương tác, bản dịch tiếng Việt chuẩn xác và giải thích chi tiết từng phương án</p>
+    </header>
+
+    <div class="complete-banner">
+        <strong>✓ Đã hoàn thiện đầy đủ 14/14 câu (Câu 121 – Câu 134):</strong> Tổng hợp trọn vẹn toàn bộ Lesson 7 từ Câu 121 (1/14) đến Câu 134 (14/14) kèm bản dịch tiếng Việt và phân tích đáp án chi tiết.
+    </div>
+
+    <div class="toolbar">
+        <div class="toolbar-top">
+            <input type="text" id="searchInput" class="search-input" placeholder="Tìm kiếm từ khóa (VD: CLAUDE.md, --bare, --max-turns, REVIEW.md, max_tokens, Jira MCP, Grep, MCP resources...)" oninput="filterQuestions()">
+            <div class="toolbar-btns">
+                <button type="button" class="btn btn-primary" onclick="toggleAllAnswers(true)">Mở tất cả Đáp án</button>
+                <button type="button" class="btn" onclick="toggleAllAnswers(false)">Đóng tất cả Đáp án</button>
+                <button type="button" class="btn" onclick="resetSelections()">Xóa lựa chọn</button>
+            </div>
+        </div>
+        <div class="stats-bar" id="statsBar">Đã trả lời: <strong>0 / 14</strong> câu · Đúng: <strong>0</strong> câu</div>
+        <div class="nav-grid">
+            <a href="#q121" class="nav-chip" id="nav-q121" title="Câu 121 (1/14)">Câu 121</a><a href="#q122" class="nav-chip" id="nav-q122" title="Câu 122 (2/14)">Câu 122</a><a href="#q123" class="nav-chip" id="nav-q123" title="Câu 123 (3/14)">Câu 123</a><a href="#q124" class="nav-chip" id="nav-q124" title="Câu 124 (4/14)">Câu 124</a><a href="#q125" class="nav-chip" id="nav-q125" title="Câu 125 (5/14)">Câu 125</a><a href="#q126" class="nav-chip" id="nav-q126" title="Câu 126 (6/14)">Câu 126</a><a href="#q127" class="nav-chip" id="nav-q127" title="Câu 127 (7/14)">Câu 127</a><a href="#q128" class="nav-chip" id="nav-q128" title="Câu 128 (8/14)">Câu 128</a><a href="#q129" class="nav-chip" id="nav-q129" title="Câu 129 (9/14)">Câu 129</a><a href="#q130" class="nav-chip" id="nav-q130" title="Câu 130 (10/14)">Câu 130</a><a href="#q131" class="nav-chip" id="nav-q131" title="Câu 131 (11/14)">Câu 131</a><a href="#q132" class="nav-chip" id="nav-q132" title="Câu 132 (12/14)">Câu 132</a><a href="#q133" class="nav-chip" id="nav-q133" title="Câu 133 (13/14)">Câu 133</a><a href="#q134" class="nav-chip" id="nav-q134" title="Câu 134 (14/14)">Câu 134</a>
+        </div>
+    </div>
+
+    <main id="questionsContainer">
+        
+    <article class="question-card" id="q121" data-search="automated code review · few-shot examples to suppress false positives you are integrating claude code into your continuous integration/continuous deployment (ci/cd) pipeline. the system runs automated code reviews, generates test cases, and provides feedback on pull requests. you need to design prompts that provide actionable feedback and minimize false positives.developers complain that your automated review generates too many false positives – flagging acceptable patterns as bugs (e.g., intentional null checks, framework-specific idioms, defensive error handling). engineers are starting to ignore the reviews.
+
+what&#x27;s the most effective way to reduce false positives while catching real bugs? bạn đang tích hợp claude code vào pipeline ci/cd. hệ thống chạy rà soát mã tự động, sinh test case và phản hồi trên các pull request. lập trình viên phàn nàn rằng công cụ review tự động tạo ra quá nhiều cảnh báo giả (false positives) – gắn cờ các pattern hợp lệ là lỗi (ví dụ kiểm tra null có chủ đích, thành ngữ đặc thù của framework, xử lý lỗi phòng thủ). kỹ sư bắt đầu phớt lờ các nhận xét review.
+
+cách hiệu quả nhất để giảm false positives mà vẫn bắt được lỗi thực sự là gì?">
+        <div class="card-header">
+            <div class="q-meta">
+                <span class="q-number">Câu 121</span>
+                <span class="q-sub">Hiển thị 1/14 trên trang</span>
+                <span class="q-topic">Automated Code Review · Few-Shot Examples to Suppress False Positives</span>
+            </div>
+            <span class="status-pill" id="status-q121">Chưa chọn</span>
+        </div>
+        
+        <div class="en-question">You are integrating Claude Code into your Continuous Integration/Continuous Deployment (CI/CD) pipeline. The system runs automated code reviews, generates test cases, and provides feedback on pull requests. You need to design prompts that provide actionable feedback and minimize false positives.Developers complain that your automated review generates too many false positives – flagging acceptable patterns as bugs (e.g., intentional null checks, framework-specific idioms, defensive error handling). Engineers are starting to ignore the reviews.<br><br>What&#x27;s the most effective way to reduce false positives while catching real bugs?</div>
+        
+        <div class="options-list">
+            
+        <label class="option-item" data-q="121" data-opt="A" data-correct="false">
+            <input type="radio" name="q_121" value="A" onchange="selectOption(121, 'A', 'B')">
+            <span class="opt-badge">A</span>
+            <span class="opt-text">Limit reviews to security vulnerabilities only, removing general code quality and bug detection from the prompt.</span>
+        </label>
+        
+        <label class="option-item" data-q="121" data-opt="B" data-correct="true">
+            <input type="radio" name="q_121" value="B" onchange="selectOption(121, 'B', 'B')">
+            <span class="opt-badge">B</span>
+            <span class="opt-text">Add few-shot examples showing acceptable codebase patterns alongside examples of actual bugs, explaining why one is valid and the other problematic.</span>
+        </label>
+        
+        <label class="option-item" data-q="121" data-opt="C" data-correct="false">
+            <input type="radio" name="q_121" value="C" onchange="selectOption(121, 'C', 'B')">
+            <span class="opt-badge">C</span>
+            <span class="opt-text">Filter out findings that reference framework-specific patterns or error handling code in post-processing.</span>
+        </label>
+        
+        <label class="option-item" data-q="121" data-opt="D" data-correct="false">
+            <input type="radio" name="q_121" value="D" onchange="selectOption(121, 'D', 'B')">
+            <span class="opt-badge">D</span>
+            <span class="opt-text">Add instructions asking Claude to only report bugs with 90%+ confidence and ignore minor issues.</span>
+        </label>
+        
+        </div>
+        
+        <div class="card-actions">
+            <button type="button" class="btn-toggle" onclick="toggleAnswer(121)" id="btn-q121">
+                ▶ Xem bản dịch &amp; Giải thích đáp án
+            </button>
+            <span class="quick-feedback" id="fb-q121"></span>
+        </div>
+        
+        <div class="answer-panel" id="panel-q121" style="display: none;">
+            <div class="answer-banner">
+                <strong>Đáp án đúng: B</strong>
+            </div>
+            
+            <div class="explain-block">
+                <h4>1. Bản dịch Câu hỏi</h4>
+                <p>Bạn đang tích hợp Claude Code vào pipeline CI/CD. Hệ thống chạy rà soát mã tự động, sinh test case và phản hồi trên các pull request. Lập trình viên phàn nàn rằng công cụ review tự động tạo ra quá nhiều cảnh báo giả (false positives) – gắn cờ các pattern hợp lệ là lỗi (ví dụ kiểm tra null có chủ đích, thành ngữ đặc thù của framework, xử lý lỗi phòng thủ). Kỹ sư bắt đầu phớt lờ các nhận xét review.<br><br>Cách hiệu quả nhất để giảm false positives mà vẫn bắt được lỗi thực sự là gì?</p>
+            </div>
+            
+            <div class="explain-block">
+                <h4>2. Bản dịch Các lựa chọn</h4>
+                <ul class="vi-options-list">
+                    <li><strong>A.</strong> Giới hạn review chỉ kiểm tra lỗ hổng bảo mật, bỏ phần phát hiện lỗi chung và chất lượng mã khỏi prompt.</li><li class="vi-opt-correct"><strong>B.</strong> Thêm few-shot examples minh họa các pattern được chấp nhận trong codebase đặt cạnh ví dụ về lỗi thực sự, giải thích rõ vì sao một bên hợp lệ còn bên kia có vấn đề. <span class="tag-correct">Đáp án đúng</span></li><li><strong>C.</strong> Lọc bỏ các phát hiện nhắc tới pattern đặc thù của framework hoặc mã xử lý lỗi ở bước hậu xử lý.</li><li><strong>D.</strong> Thêm chỉ dẫn yêu cầu Claude chỉ báo cáo lỗi có độ tin cậy trên 90% và bỏ qua các vấn đề nhỏ.</li>
+                </ul>
+            </div>
+            
+            <div class="explain-block">
+                <h4>3. Vì sao đáp án B đúng?</h4>
+                <p>Cung cấp few-shot examples đối chiếu trực tiếp giữa các pattern hợp lệ trong codebase (null check chủ đích, idiom framework, defensive error handling) với lỗi thật kèm giải thích phân biệt giúp mô hình học đúng ranh giới nên báo lỗi hay bỏ qua.</p>
+            </div>
+            
+            <div class="explain-block">
+                <h4>4. Vì sao các đáp án khác sai / chưa tối ưu?</h4>
+                <ul class="wrong-list">
+                    <li>A sai: Cắt bỏ hoàn toàn kiểm tra logic/bug chung làm mất phần lớn giá trị phát hiện lỗi thực sự của automated code review.</li><li>C sai: Lọc hậu xử lý theo từ khóa framework/error handling sẽ vô tình xóa cả các lỗi thật xảy ra trong phần xử lý lỗi hoặc dùng sai idiom framework.</li><li>D sai: Chỉ yêu cầu ngưỡng tự tin 90%+ chung chung không giúp mô hình phân biệt đâu là quy ước hợp lệ đặc thù của codebase.</li>
+                </ul>
+            </div>
+        </div>
+    </article>
+    
+    <article class="question-card" id="q122" data-search="automated code review · explicit inclusion/exclusion criteria you are integrating claude code into your continuous integration/continuous deployment (ci/cd) pipeline. the system runs automated code reviews, generates test cases, and provides feedback on pull requests. you need to design prompts that provide actionable feedback and minimize false positives.your automated review generates many findings per pr, but developer feedback shows roughly half are dismissed as &quot;not worth addressing.&quot; analysis reveals dismissed findings are technically accurate but cover minor stylistic preferences or established codebase patterns. before adding infrastructure complexity, which prompt design change will most effectively reduce dismissals while preserving real issue detection? hệ thống review tự động tạo ra nhiều phát hiện (findings) trên mỗi pr, nhưng phản hồi từ lập trình viên cho thấy khoảng một nửa bị gạt đi vì &quot;không đáng xử lý&quot;. phân tích cho thấy các phát hiện bị gạt thường đúng về mặt kỹ thuật nhưng chỉ liên quan đến sở thích style nhỏ hoặc các pattern vốn được chấp nhận trong codebase. trước khi thêm độ phức tạp hạ tầng, thay đổi thiết kế prompt nào sẽ giảm số lần bị gạt hiệu quả nhất mà vẫn giữ được khả năng phát hiện các vấn đề thực sự?">
+        <div class="card-header">
+            <div class="q-meta">
+                <span class="q-number">Câu 122</span>
+                <span class="q-sub">Hiển thị 2/14 trên trang</span>
+                <span class="q-topic">Automated Code Review · Explicit Inclusion/Exclusion Criteria</span>
+            </div>
+            <span class="status-pill" id="status-q122">Chưa chọn</span>
+        </div>
+        
+        <div class="en-question">You are integrating Claude Code into your Continuous Integration/Continuous Deployment (CI/CD) pipeline. The system runs automated code reviews, generates test cases, and provides feedback on pull requests. You need to design prompts that provide actionable feedback and minimize false positives.Your automated review generates many findings per PR, but developer feedback shows roughly half are dismissed as &quot;not worth addressing.&quot; Analysis reveals dismissed findings are technically accurate but cover minor stylistic preferences or established codebase patterns. Before adding infrastructure complexity, which prompt design change will most effectively reduce dismissals while preserving real issue detection?</div>
+        
+        <div class="options-list">
+            
+        <label class="option-item" data-q="122" data-opt="A" data-correct="true">
+            <input type="radio" name="q_122" value="A" onchange="selectOption(122, 'A', 'A')">
+            <span class="opt-badge">A</span>
+            <span class="opt-text">Add explicit criteria defining what issues to report (bugs, security) versus ignore (minor style, local patterns).</span>
+        </label>
+        
+        <label class="option-item" data-q="122" data-opt="B" data-correct="false">
+            <input type="radio" name="q_122" value="B" onchange="selectOption(122, 'B', 'A')">
+            <span class="opt-badge">B</span>
+            <span class="opt-text">Add instructions asking Claude to score each finding&#x27;s confidence (1-10) and only include findings scoring 8 or higher.</span>
+        </label>
+        
+        <label class="option-item" data-q="122" data-opt="C" data-correct="false">
+            <input type="radio" name="q_122" value="C" onchange="selectOption(122, 'C', 'A')">
+            <span class="opt-badge">C</span>
+            <span class="opt-text">Append &quot;only report findings you are very confident are real issues&quot; to your prompt instructions.</span>
+        </label>
+        
+        <label class="option-item" data-q="122" data-opt="D" data-correct="false">
+            <input type="radio" name="q_122" value="D" onchange="selectOption(122, 'D', 'A')">
+            <span class="opt-badge">D</span>
+            <span class="opt-text">Implement a secondary classification model to filter Claude&#x27;s findings based on likelihood of developer acceptance.</span>
+        </label>
+        
+        </div>
+        
+        <div class="card-actions">
+            <button type="button" class="btn-toggle" onclick="toggleAnswer(122)" id="btn-q122">
+                ▶ Xem bản dịch &amp; Giải thích đáp án
+            </button>
+            <span class="quick-feedback" id="fb-q122"></span>
+        </div>
+        
+        <div class="answer-panel" id="panel-q122" style="display: none;">
+            <div class="answer-banner">
+                <strong>Đáp án đúng: A</strong>
+            </div>
+            
+            <div class="explain-block">
+                <h4>1. Bản dịch Câu hỏi</h4>
+                <p>Hệ thống review tự động tạo ra nhiều phát hiện (findings) trên mỗi PR, nhưng phản hồi từ lập trình viên cho thấy khoảng một nửa bị gạt đi vì &quot;không đáng xử lý&quot;. Phân tích cho thấy các phát hiện bị gạt thường đúng về mặt kỹ thuật nhưng chỉ liên quan đến sở thích style nhỏ hoặc các pattern vốn được chấp nhận trong codebase. Trước khi thêm độ phức tạp hạ tầng, thay đổi thiết kế prompt nào sẽ giảm số lần bị gạt hiệu quả nhất mà vẫn giữ được khả năng phát hiện các vấn đề thực sự?</p>
+            </div>
+            
+            <div class="explain-block">
+                <h4>2. Bản dịch Các lựa chọn</h4>
+                <ul class="vi-options-list">
+                    <li class="vi-opt-correct"><strong>A.</strong> Thêm tiêu chí rõ ràng xác định vấn đề nào cần báo (lỗi logic/bugs, bảo mật) so với vấn đề cần bỏ qua (style nhỏ, pattern cục bộ trong repo). <span class="tag-correct">Đáp án đúng</span></li><li><strong>B.</strong> Thêm chỉ dẫn yêu cầu Claude chấm điểm độ tin cậy cho từng phát hiện (1–10) và chỉ giữ các phát hiện từ 8 điểm trở lên.</li><li><strong>C.</strong> Nối thêm chỉ dẫn &quot;chỉ báo cáo những phát hiện mà bạn rất tự tin là vấn đề thực sự&quot;.</li><li><strong>D.</strong> Triển khai một mô hình phân loại phụ để lọc các phát hiện của Claude dựa trên mức độ lập trình viên có khả năng chấp nhận.</li>
+                </ul>
+            </div>
+            
+            <div class="explain-block">
+                <h4>3. Vì sao đáp án A đúng?</h4>
+                <p>Định nghĩa tường minh tiêu chí bao gồm (bugs, bảo mật) và loại trừ (sở thích style nhỏ, pattern cục bộ của codebase) ngay trong prompt giải quyết thẳng gốc rễ nhiễu mà không cần thêm hạ tầng hay pipeline phụ.</p>
+            </div>
+            
+            <div class="explain-block">
+                <h4>4. Vì sao các đáp án khác sai / chưa tối ưu?</h4>
+                <ul class="wrong-list">
+                    <li>B sai: Thang điểm 1–10 chủ quan dễ bỏ sót bug thật có điểm trung bình hoặc giữ lại lỗi style nếu mô hình tự chấm điểm cao.</li><li>C sai: Chỉ dẫn mơ hồ &quot;rất tự tin&quot; không làm rõ ranh giới vấn đề nào đội ngũ muốn giữ hay bỏ qua.</li><li>D sai: Thêm mô hình phân loại phụ làm tăng độ phức tạp hạ tầng và chi phí vận hành, trái với yêu cầu tối ưu prompt trước.</li>
+                </ul>
+            </div>
+        </div>
+    </article>
+    
+    <article class="question-card" id="q123" data-search="claude code configuration · persistent project conventions in claude.md you are integrating claude code into your continuous integration/continuous deployment (ci/cd) pipeline. the system runs automated code reviews, generates test cases, and provides feedback on pull requests. you need to design prompts that provide actionable feedback and minimize false positives.your automated review consistently flags patterns your team intentionally uses – such as force-unwrapping optionals in test files, using large coordinator classes per your established architecture, and importing internal modules marked deprecated in the public sdk. developers are dismissing roughly 30% of all findings as project-specific false positives.
+
+what approach prevents the model from generating these findings in the first place by providing your project&#x27;s conventions as persistent context across all reviews? hệ thống review tự động liên tục gắn cờ các pattern mà nhóm bạn cố tình sử dụng — như ép kiểu optional (`force-unwrapping optionals`) trong file test, dùng các lớp coordinator lớn theo đúng kiến trúc đã thiết lập của dự án, và import các module nội bộ vốn được đánh dấu `deprecated` trong public sdk. lập trình viên đang gạt bỏ khoảng 30% tổng số phát hiện vì xem đó là false positives đặc thù của dự án.
+
+cách tiếp cận nào giúp ngăn mô hình tạo ra các phát hiện này ngay từ đầu bằng cách cung cấp quy ước của dự án dưới dạng ngữ cảnh bền vững cho mọi lượt review?">
+        <div class="card-header">
+            <div class="q-meta">
+                <span class="q-number">Câu 123</span>
+                <span class="q-sub">Hiển thị 3/14 trên trang</span>
+                <span class="q-topic">Claude Code Configuration · Persistent Project Conventions in CLAUDE.md</span>
+            </div>
+            <span class="status-pill" id="status-q123">Chưa chọn</span>
+        </div>
+        
+        <div class="en-question">You are integrating Claude Code into your Continuous Integration/Continuous Deployment (CI/CD) pipeline. The system runs automated code reviews, generates test cases, and provides feedback on pull requests. You need to design prompts that provide actionable feedback and minimize false positives.Your automated review consistently flags patterns your team intentionally uses – such as force-unwrapping optionals in test files, using large coordinator classes per your established architecture, and importing internal modules marked deprecated in the public SDK. Developers are dismissing roughly 30% of all findings as project-specific false positives.<br><br>What approach prevents the model from generating these findings in the first place by providing your project&#x27;s conventions as persistent context across all reviews?</div>
+        
+        <div class="options-list">
+            
+        <label class="option-item" data-q="123" data-opt="A" data-correct="false">
+            <input type="radio" name="q_123" value="A" onchange="selectOption(123, 'A', 'C')">
+            <span class="opt-badge">A</span>
+            <span class="opt-text">Have developers add inline suppress-comments on flagged lines and preprocess diffs to strip those lines before sending code to the model.</span>
+        </label>
+        
+        <label class="option-item" data-q="123" data-opt="B" data-correct="false">
+            <input type="radio" name="q_123" value="B" onchange="selectOption(123, 'B', 'C')">
+            <span class="opt-badge">B</span>
+            <span class="opt-text">Build a post-processing keyword filter to suppress findings containing phrases like &quot;force unwrap&quot;, &quot;large class&quot;, or &quot;deprecated import&quot; before returning results to developers.</span>
+        </label>
+        
+        <label class="option-item" data-q="123" data-opt="C" data-correct="true">
+            <input type="radio" name="q_123" value="C" onchange="selectOption(123, 'C', 'C')">
+            <span class="opt-badge">C</span>
+            <span class="opt-text">Document your team&#x27;s accepted patterns and intentional conventions in your project&#x27;s `CLAUDE.md` file so the model receives this context on every review.</span>
+        </label>
+        
+        <label class="option-item" data-q="123" data-opt="D" data-correct="false">
+            <input type="radio" name="q_123" value="D" onchange="selectOption(123, 'D', 'C')">
+            <span class="opt-badge">D</span>
+            <span class="opt-text">Configure reviews to analyze only the changed lines in the diff without surrounding file context, reducing the amount of code the model evaluates per review.</span>
+        </label>
+        
+        </div>
+        
+        <div class="card-actions">
+            <button type="button" class="btn-toggle" onclick="toggleAnswer(123)" id="btn-q123">
+                ▶ Xem bản dịch &amp; Giải thích đáp án
+            </button>
+            <span class="quick-feedback" id="fb-q123"></span>
+        </div>
+        
+        <div class="answer-panel" id="panel-q123" style="display: none;">
+            <div class="answer-banner">
+                <strong>Đáp án đúng: C</strong>
+            </div>
+            
+            <div class="explain-block">
+                <h4>1. Bản dịch Câu hỏi</h4>
+                <p>Hệ thống review tự động liên tục gắn cờ các pattern mà nhóm bạn cố tình sử dụng — như ép kiểu optional (`force-unwrapping optionals`) trong file test, dùng các lớp coordinator lớn theo đúng kiến trúc đã thiết lập của dự án, và import các module nội bộ vốn được đánh dấu `deprecated` trong public SDK. Lập trình viên đang gạt bỏ khoảng 30% tổng số phát hiện vì xem đó là false positives đặc thù của dự án.<br><br>Cách tiếp cận nào giúp ngăn mô hình tạo ra các phát hiện này ngay từ đầu bằng cách cung cấp quy ước của dự án dưới dạng ngữ cảnh bền vững cho mọi lượt review?</p>
+            </div>
+            
+            <div class="explain-block">
+                <h4>2. Bản dịch Các lựa chọn</h4>
+                <ul class="vi-options-list">
+                    <li><strong>A.</strong> Yêu cầu lập trình viên thêm comment tắt cảnh báo nội dòng (`inline suppress-comments`) ở các dòng bị gắn cờ và tiền xử lý diff để loại bỏ các dòng đó trước khi gửi mã cho mô hình.</li><li><strong>B.</strong> Xây dựng bộ lọc từ khóa ở khâu hậu xử lý để chặn các phát hiện chứa cụm từ như &quot;force unwrap&quot;, &quot;large class&quot;, hoặc &quot;deprecated import&quot; trước khi trả kết quả cho lập trình viên.</li><li class="vi-opt-correct"><strong>C.</strong> Ghi nhận các pattern được chấp nhận và quy ước chủ đích của nhóm vào file `CLAUDE.md` của dự án để mô hình nhận ngữ cảnh này trong mọi lượt review. <span class="tag-correct">Đáp án đúng</span></li><li><strong>D.</strong> Cấu hình review chỉ phân tích các dòng thay đổi trong diff mà không lấy ngữ cảnh file xung quanh, nhằm giảm lượng mã nguồn mô hình đánh giá mỗi lượt.</li>
+                </ul>
+            </div>
+            
+            <div class="explain-block">
+                <h4>3. Vì sao đáp án C đúng?</h4>
+                <p>File `CLAUDE.md` ở dự án lưu giữ ngữ cảnh kiến trúc và quy ước chủ đích của đội ngũ một cách bền vững xuyên suốt mọi phiên/lượt review, giúp mô hình không gắn cờ nhầm các pattern hợp lệ ngay từ đầu.</p>
+            </div>
+            
+            <div class="explain-block">
+                <h4>4. Vì sao các đáp án khác sai / chưa tối ưu?</h4>
+                <ul class="wrong-list">
+                    <li>A sai: Bắt lập trình viên chèn comment thủ công và xóa dòng trước khi gửi diff làm mất ngữ cảnh mã và tốn công duy trì.</li><li>B sai: Bộ lọc từ khóa hậu xử lý dễ chặn nhầm lỗi thật hoặc bỏ lọt khi mô hình diễn đạt bằng từ ngữ khác.</li><li>D sai: Cắt ngữ cảnh xung quanh file chỉ khiến mô hình thiếu hiểu biết về kiến trúc tổng thể của repo.</li>
+                </ul>
+            </div>
+        </div>
+    </article>
+    
+    <article class="question-card" id="q124" data-search="automated test generation · test standards &amp; fixtures in claude.md you are integrating claude code into your continuous integration/continuous deployment (ci/cd) pipeline. the system runs automated code reviews, generates test cases, and provides feedback on pull requests. you need to design prompts that provide actionable feedback and minimize false positives.your automated test generation feature produces unit tests for new code, but review reveals 55% are low-value: trivial assertions checking that functions don&#x27;t throw, tests duplicating existing coverage, or tests ignoring your team&#x27;s fixture conventions.
+
+how can you reduce the generation of low-value tests at the source? tính năng sinh test tự động tạo ra các unit test cho mã mới, nhưng kết quả rà soát cho thấy 55% có giá trị thấp: các assertion tầm thường chỉ kiểm tra hàm không ném ngoại lệ, các test lặp lại độ bao phủ sẵn có, hoặc các test bỏ qua quy ước fixture của nhóm.
+
+làm thế nào để giảm tỷ lệ sinh các test kém giá trị ngay từ đầu?">
+        <div class="card-header">
+            <div class="q-meta">
+                <span class="q-number">Câu 124</span>
+                <span class="q-sub">Hiển thị 4/14 trên trang</span>
+                <span class="q-topic">Automated Test Generation · Test Standards &amp; Fixtures in CLAUDE.md</span>
+            </div>
+            <span class="status-pill" id="status-q124">Chưa chọn</span>
+        </div>
+        
+        <div class="en-question">You are integrating Claude Code into your Continuous Integration/Continuous Deployment (CI/CD) pipeline. The system runs automated code reviews, generates test cases, and provides feedback on pull requests. You need to design prompts that provide actionable feedback and minimize false positives.Your automated test generation feature produces unit tests for new code, but review reveals 55% are low-value: trivial assertions checking that functions don&#x27;t throw, tests duplicating existing coverage, or tests ignoring your team&#x27;s fixture conventions.<br><br>How can you reduce the generation of low-value tests at the source?</div>
+        
+        <div class="options-list">
+            
+        <label class="option-item" data-q="124" data-opt="A" data-correct="true">
+            <input type="radio" name="q_124" value="A" onchange="selectOption(124, 'A', 'A')">
+            <span class="opt-badge">A</span>
+            <span class="opt-text">Document testing standards in `CLAUDE.md`, including criteria for valuable tests, available fixtures and their intended usage, and examples contrasting meaningful behavioral tests against trivial assertions.</span>
+        </label>
+        
+        <label class="option-item" data-q="124" data-opt="B" data-correct="false">
+            <input type="radio" name="q_124" value="B" onchange="selectOption(124, 'B', 'A')">
+            <span class="opt-badge">B</span>
+            <span class="opt-text">Restrict test generation to directories with historically high acceptance rates, disabling generation for areas where generated tests require heavy modification.</span>
+        </label>
+        
+        <label class="option-item" data-q="124" data-opt="C" data-correct="false">
+            <input type="radio" name="q_124" value="C" onchange="selectOption(124, 'C', 'A')">
+            <span class="opt-badge">C</span>
+            <span class="opt-text">Implement a two-phase generation where a second Claude call scores each test on quality criteria and filters out low-scoring tests before presenting them to developers.</span>
+        </label>
+        
+        <label class="option-item" data-q="124" data-opt="D" data-correct="false">
+            <input type="radio" name="q_124" value="D" onchange="selectOption(124, 'D', 'A')">
+            <span class="opt-badge">D</span>
+            <span class="opt-text">Add post-generation coverage analysis that automatically filters out any generated test that doesn&#x27;t increase line coverage beyond what existing tests already provide.</span>
+        </label>
+        
+        </div>
+        
+        <div class="card-actions">
+            <button type="button" class="btn-toggle" onclick="toggleAnswer(124)" id="btn-q124">
+                ▶ Xem bản dịch &amp; Giải thích đáp án
+            </button>
+            <span class="quick-feedback" id="fb-q124"></span>
+        </div>
+        
+        <div class="answer-panel" id="panel-q124" style="display: none;">
+            <div class="answer-banner">
+                <strong>Đáp án đúng: A</strong>
+            </div>
+            
+            <div class="explain-block">
+                <h4>1. Bản dịch Câu hỏi</h4>
+                <p>Tính năng sinh test tự động tạo ra các unit test cho mã mới, nhưng kết quả rà soát cho thấy 55% có giá trị thấp: các assertion tầm thường chỉ kiểm tra hàm không ném ngoại lệ, các test lặp lại độ bao phủ sẵn có, hoặc các test bỏ qua quy ước fixture của nhóm.<br><br>Làm thế nào để giảm tỷ lệ sinh các test kém giá trị ngay từ đầu?</p>
+            </div>
+            
+            <div class="explain-block">
+                <h4>2. Bản dịch Các lựa chọn</h4>
+                <ul class="vi-options-list">
+                    <li class="vi-opt-correct"><strong>A.</strong> Ghi nhận chuẩn viết test vào `CLAUDE.md`, bao gồm tiêu chí test có giá trị, các fixture sẵn có kèm mục đích sử dụng và ví dụ phân biệt test hành vi có ý nghĩa với assertion tầm thường. <span class="tag-correct">Đáp án đúng</span></li><li><strong>B.</strong> Giới hạn sinh test ở các thư mục có tỷ lệ chấp nhận lịch sử cao, tắt sinh test ở những khu vực mà test tạo ra thường xuyên phải chỉnh sửa nhiều.</li><li><strong>C.</strong> Triển khai cơ chế sinh hai pha, trong đó một lời gọi Claude thứ hai chấm điểm từng test theo tiêu chí chất lượng và lọc bỏ test điểm thấp trước khi hiển thị cho lập trình viên.</li><li><strong>D.</strong> Thêm khâu phân tích coverage sau khi sinh để tự động lọc bỏ mọi test tạo ra mà không làm tăng line coverage vượt mức các test hiện có đã cung cấp.</li>
+                </ul>
+            </div>
+            
+            <div class="explain-block">
+                <h4>3. Vì sao đáp án A đúng?</h4>
+                <p>Đưa tiêu chuẩn viết test, hướng dẫn dùng fixture có sẵn và ví dụ đối chiếu giữa test hành vi có giá trị với assertion tầm thường vào `CLAUDE.md` giúp mô hình sinh test đúng chuẩn ngay từ đầu.</p>
+            </div>
+            
+            <div class="explain-block">
+                <h4>4. Vì sao các đáp án khác sai / chưa tối ưu?</h4>
+                <ul class="wrong-list">
+                    <li>B sai: Tắt sinh test ở các khu vực khó chỉ né tránh vấn đề thay vì nâng cao chất lượng test được tạo ra.</li><li>C sai: Dùng thêm một lời gọi LLM thứ hai chỉ để chấm điểm lọc sau khi sinh làm tăng chi phí và độ trễ, không cải thiện nguồn sinh test.</li><li>D sai: Một assertion hời hợt (như chỉ gọi hàm không throw) vẫn có thể chạy qua dòng mã và tăng line coverage nên không lọc được test kém chất lượng.</li>
+                </ul>
+            </div>
+        </div>
+    </article>
+    
+    <article class="question-card" id="q125" data-search="claude code cli · fast ci startup with --bare &amp; --append-system-prompt-file you are integrating claude code into your continuous integration/continuous deployment (ci/cd) pipeline. the system runs automated code reviews, generates test cases, and provides feedback on pull requests. you need to design prompts that provide actionable feedback and minimize false positives.your automated review ci jobs take 18 seconds to initialize before claude begins analyzing code. profiling reveals this latency comes from auto-discovery of hooks, mcp servers, plugins, skills, and multiple nested `claude.md` files across your monorepo. you need to reduce startup time while ensuring reviews still apply your team&#x27;s coding standards, which are documented in a single root-level `claude.md` file.
+
+which approach is most effective? các job ci review tự động tốn 18 giây để khởi tạo trước khi claude bắt đầu phân tích mã. phân tích hiệu năng cho thấy độ trễ này xuất phát từ việc tự động quét/khám phá (`auto-discovery`) các hooks, mcp servers, plugins, skills và nhiều file `claude.md` lồng nhau khắp monorepo. bạn cần giảm thời gian khởi tạo mà vẫn đảm bảo các lượt review áp dụng đầy đủ chuẩn viết mã của nhóm vốn đang được ghi trong file `claude.md` ở cấp thư mục gốc.
+
+cách tiếp cận nào hiệu quả nhất?">
+        <div class="card-header">
+            <div class="q-meta">
+                <span class="q-number">Câu 125</span>
+                <span class="q-sub">Hiển thị 5/14 trên trang</span>
+                <span class="q-topic">Claude Code CLI · Fast CI Startup with --bare &amp; --append-system-prompt-file</span>
+            </div>
+            <span class="status-pill" id="status-q125">Chưa chọn</span>
+        </div>
+        
+        <div class="en-question">You are integrating Claude Code into your Continuous Integration/Continuous Deployment (CI/CD) pipeline. The system runs automated code reviews, generates test cases, and provides feedback on pull requests. You need to design prompts that provide actionable feedback and minimize false positives.Your automated review CI jobs take 18 seconds to initialize before Claude begins analyzing code. Profiling reveals this latency comes from auto-discovery of hooks, MCP servers, plugins, skills, and multiple nested `CLAUDE.md` files across your monorepo. You need to reduce startup time while ensuring reviews still apply your team&#x27;s coding standards, which are documented in a single root-level `CLAUDE.md` file.<br><br>Which approach is most effective?</div>
+        
+        <div class="options-list">
+            
+        <label class="option-item" data-q="125" data-opt="A" data-correct="false">
+            <input type="radio" name="q_125" value="A" onchange="selectOption(125, 'A', 'B')">
+            <span class="opt-badge">A</span>
+            <span class="opt-text">Override the default prompt entirely with `--system-prompt-file ./CLAUDE.md` to bypass default prompt assembly and load only your project rules.</span>
+        </label>
+        
+        <label class="option-item" data-q="125" data-opt="B" data-correct="true">
+            <input type="radio" name="q_125" value="B" onchange="selectOption(125, 'B', 'B')">
+            <span class="opt-badge">B</span>
+            <span class="opt-text">Run with `--bare` and pass `--append-system-prompt-file ./CLAUDE.md` to explicitly load your project standards while skipping all auto-discovery.</span>
+        </label>
+        
+        <label class="option-item" data-q="125" data-opt="C" data-correct="false">
+            <input type="radio" name="q_125" value="C" onchange="selectOption(125, 'C', 'B')">
+            <span class="opt-badge">C</span>
+            <span class="opt-text">Run with `--bare` and inline all review criteria directly in the `-p` prompt argument on each CI invocation, avoiding any external file references.</span>
+        </label>
+        
+        <label class="option-item" data-q="125" data-opt="D" data-correct="false">
+            <input type="radio" name="q_125" value="D" onchange="selectOption(125, 'D', 'B')">
+            <span class="opt-badge">D</span>
+            <span class="opt-text">Keep default initialization and add `--exclude-dynamic-system-prompt-sections` to reduce per-machine prompt variance and improve prompt cache hit rates across runners.</span>
+        </label>
+        
+        </div>
+        
+        <div class="card-actions">
+            <button type="button" class="btn-toggle" onclick="toggleAnswer(125)" id="btn-q125">
+                ▶ Xem bản dịch &amp; Giải thích đáp án
+            </button>
+            <span class="quick-feedback" id="fb-q125"></span>
+        </div>
+        
+        <div class="answer-panel" id="panel-q125" style="display: none;">
+            <div class="answer-banner">
+                <strong>Đáp án đúng: B</strong>
+            </div>
+            
+            <div class="explain-block">
+                <h4>1. Bản dịch Câu hỏi</h4>
+                <p>Các job CI review tự động tốn 18 giây để khởi tạo trước khi Claude bắt đầu phân tích mã. Phân tích hiệu năng cho thấy độ trễ này xuất phát từ việc tự động quét/khám phá (`auto-discovery`) các hooks, MCP servers, plugins, skills và nhiều file `CLAUDE.md` lồng nhau khắp monorepo. Bạn cần giảm thời gian khởi tạo mà vẫn đảm bảo các lượt review áp dụng đầy đủ chuẩn viết mã của nhóm vốn đang được ghi trong file `CLAUDE.md` ở cấp thư mục gốc.<br><br>Cách tiếp cận nào hiệu quả nhất?</p>
+            </div>
+            
+            <div class="explain-block">
+                <h4>2. Bản dịch Các lựa chọn</h4>
+                <ul class="vi-options-list">
+                    <li><strong>A.</strong> Ghi đè hoàn toàn prompt mặc định bằng `--system-prompt-file ./CLAUDE.md` để bỏ qua cơ chế lắp ráp prompt mặc định và chỉ tải các quy tắc dự án của bạn.</li><li class="vi-opt-correct"><strong>B.</strong> Chạy với chế độ `--bare` và truyền `--append-system-prompt-file ./CLAUDE.md` để nạp tường minh chuẩn dự án trong khi bỏ qua toàn bộ quá trình tự động quét (`auto-discovery`). <span class="tag-correct">Đáp án đúng</span></li><li><strong>C.</strong> Chạy với chế độ `--bare` và khai báo toàn bộ tiêu chí review trực tiếp trong tham số `-p` cho mỗi lần gọi CI, không tham chiếu file bên ngoài nào.</li><li><strong>D.</strong> Giữ nguyên cơ chế khởi tạo mặc định và thêm `--exclude-dynamic-system-prompt-sections` để giảm tính biến thiên prompt theo từng máy và tăng tỷ lệ prompt cache hit giữa các runner.</li>
+                </ul>
+            </div>
+            
+            <div class="explain-block">
+                <h4>3. Vì sao đáp án B đúng?</h4>
+                <p>Cờ `--bare` bỏ qua toàn bộ bước quét `auto-discovery` tốn thời gian khắp monorepo, còn `--append-system-prompt-file ./CLAUDE.md` nạp thẳng file chuẩn mã nguồn của nhóm vào cuối system prompt mặc định mà không làm mất chỉ dẫn hệ thống nền tảng.</p>
+            </div>
+            
+            <div class="explain-block">
+                <h4>4. Vì sao các đáp án khác sai / chưa tối ưu?</h4>
+                <ul class="wrong-list">
+                    <li>A sai: `--system-prompt-file` ghi đè toàn bộ system prompt mặc định của Claude Code, làm mất các hướng dẫn công cụ và vận hành cốt lõi.</li><li>C sai: Nhồi toàn bộ chuẩn review vào tham số `-p` gây lặp lại, khó bảo trì và tách rời khỏi file `CLAUDE.md` chuẩn của repo.</li><li>D sai: Giữ nguyên quy trình khởi tạo mặc định nên vẫn mất 18 giây quét `auto-discovery` trên monorepo.</li>
+                </ul>
+            </div>
+        </div>
+    </article>
+    
+    <article class="question-card" id="q126" data-search="automated code review · reporting all findings with confidence &amp; severity metadata you are integrating claude code into your continuous integration/continuous deployment (ci/cd) pipeline. the system runs automated code reviews, generates test cases, and provides feedback on pull requests. you need to design prompts that provide actionable feedback and minimize false positives.your automated code review system is missing real bugs in pull requests. investigation shows your review prompt includes: &quot;only flag critical issues that would definitely cause production failures. ignore minor concerns and anything you&#x27;re uncertain about.&quot; developers confirm several missed bugs were genuine logic errors that the model examined but chose not to report. your team requires review output to remain structured and actionable (each finding tagged with metadata) for downstream filtering.
+
+which prompt change removes the cause of suppressed findings while keeping structured, filterable output? hệ thống code review tự động của bạn đang bỏ sót các bug thực sự trong pull request. điều tra cho thấy prompt review có câu chỉ dẫn: &quot;chỉ gắn cờ các vấn đề nghiêm trọng chắc chắn gây lỗi production. bỏ qua các băn khoăn nhỏ và những điều bạn chưa chắc chắn.&quot; lập trình viên xác nhận một số bug bị bỏ sót là lỗi logic thật sự mà mô hình đã kiểm tra nhưng lại chọn không báo cáo. nhóm yêu cầu đầu ra review phải giữ cấu trúc có thể hành động (mỗi phát hiện đều gắn thẻ kèm metadata) để phục vụ lọc ở khâu downstream.
+
+thay đổi prompt nào vừa loại bỏ nguyên nhân khiến các phát hiện bị ém đi, vừa giữ được đầu ra có cấu trúc kèm thẻ để lọc ở khâu downstream?">
+        <div class="card-header">
+            <div class="q-meta">
+                <span class="q-number">Câu 126</span>
+                <span class="q-sub">Hiển thị 6/14 trên trang</span>
+                <span class="q-topic">Automated Code Review · Reporting All Findings with Confidence &amp; Severity Metadata</span>
+            </div>
+            <span class="status-pill" id="status-q126">Chưa chọn</span>
+        </div>
+        
+        <div class="en-question">You are integrating Claude Code into your Continuous Integration/Continuous Deployment (CI/CD) pipeline. The system runs automated code reviews, generates test cases, and provides feedback on pull requests. You need to design prompts that provide actionable feedback and minimize false positives.Your automated code review system is missing real bugs in pull requests. Investigation shows your review prompt includes: &quot;Only flag critical issues that would definitely cause production failures. Ignore minor concerns and anything you&#x27;re uncertain about.&quot; Developers confirm several missed bugs were genuine logic errors that the model examined but chose not to report. Your team requires review output to remain structured and actionable (each finding tagged with metadata) for downstream filtering.<br><br>Which prompt change removes the cause of suppressed findings while keeping structured, filterable output?</div>
+        
+        <div class="options-list">
+            
+        <label class="option-item" data-q="126" data-opt="A" data-correct="false">
+            <input type="radio" name="q_126" value="A" onchange="selectOption(126, 'A', 'D')">
+            <span class="opt-badge">A</span>
+            <span class="opt-text">Add a second review pass that re-reads the diff using the same prompt to catch anything the first pass missed.</span>
+        </label>
+        
+        <label class="option-item" data-q="126" data-opt="B" data-correct="false">
+            <input type="radio" name="q_126" value="B" onchange="selectOption(126, 'B', 'D')">
+            <span class="opt-badge">B</span>
+            <span class="opt-text">Enable extended thinking and instruct the model to reason step by step about each code change before outputting its review.</span>
+        </label>
+        
+        <label class="option-item" data-q="126" data-opt="C" data-correct="false">
+            <input type="radio" name="q_126" value="C" onchange="selectOption(126, 'C', 'D')">
+            <span class="opt-badge">C</span>
+            <span class="opt-text">Remove all severity-related instructions from the prompt and let the model decide by default what to report.</span>
+        </label>
+        
+        <label class="option-item" data-q="126" data-opt="D" data-correct="true">
+            <input type="radio" name="q_126" value="D" onchange="selectOption(126, 'D', 'D')">
+            <span class="opt-badge">D</span>
+            <span class="opt-text">Instruct the model to report all findings with confidence levels and severity tags, moving filtering downstream.</span>
+        </label>
+        
+        </div>
+        
+        <div class="card-actions">
+            <button type="button" class="btn-toggle" onclick="toggleAnswer(126)" id="btn-q126">
+                ▶ Xem bản dịch &amp; Giải thích đáp án
+            </button>
+            <span class="quick-feedback" id="fb-q126"></span>
+        </div>
+        
+        <div class="answer-panel" id="panel-q126" style="display: none;">
+            <div class="answer-banner">
+                <strong>Đáp án đúng: D</strong>
+            </div>
+            
+            <div class="explain-block">
+                <h4>1. Bản dịch Câu hỏi</h4>
+                <p>Hệ thống code review tự động của bạn đang bỏ sót các bug thực sự trong pull request. Điều tra cho thấy prompt review có câu chỉ dẫn: &quot;Chỉ gắn cờ các vấn đề nghiêm trọng chắc chắn gây lỗi production. Bỏ qua các băn khoăn nhỏ và những điều bạn chưa chắc chắn.&quot; Lập trình viên xác nhận một số bug bị bỏ sót là lỗi logic thật sự mà mô hình đã kiểm tra nhưng lại chọn không báo cáo. Nhóm yêu cầu đầu ra review phải giữ cấu trúc có thể hành động (mỗi phát hiện đều gắn thẻ kèm metadata) để phục vụ lọc ở khâu downstream.<br><br>Thay đổi prompt nào vừa loại bỏ nguyên nhân khiến các phát hiện bị ém đi, vừa giữ được đầu ra có cấu trúc kèm thẻ để lọc ở khâu downstream?</p>
+            </div>
+            
+            <div class="explain-block">
+                <h4>2. Bản dịch Các lựa chọn</h4>
+                <ul class="vi-options-list">
+                    <li><strong>A.</strong> Thêm một lượt review thứ hai đọc lại diff bằng đúng prompt cũ để tìm những gì lượt đầu có thể bỏ sót.</li><li><strong>B.</strong> Bật extended thinking và yêu cầu mô hình suy luận từng bước về từng thay đổi mã trước khi xuất review.</li><li><strong>C.</strong> Xóa toàn bộ chỉ dẫn liên quan đến mức độ nghiêm trọng khỏi prompt và để mô hình tự quyết định theo mặc định xem nên báo cáo gì.</li><li class="vi-opt-correct"><strong>D.</strong> Yêu cầu mô hình báo cáo tất cả các phát hiện kèm mức độ tin cậy và thẻ mức độ nghiêm trọng, chuyển việc lọc sang bước downstream. <span class="tag-correct">Đáp án đúng</span></li>
+                </ul>
+            </div>
+            
+            <div class="explain-block">
+                <h4>3. Vì sao đáp án D đúng?</h4>
+                <p>Thay chỉ dẫn tự kiểm duyệt quá gắt bằng yêu cầu xuất toàn bộ phát hiện kèm `confidence levels` và `severity tags` giúp không làm rơi các lỗi logic thật sự, đồng thời cung cấp metadata có cấu trúc để pipeline downstream chủ động lọc theo ngưỡng mong muốn.</p>
+            </div>
+            
+            <div class="explain-block">
+                <h4>4. Vì sao các đáp án khác sai / chưa tối ưu?</h4>
+                <ul class="wrong-list">
+                    <li>A sai: Dùng lại đúng prompt cũ vẫn giữ nguyên chỉ dẫn &quot;bỏ qua điều chưa chắc chắn&quot;, nên mô hình vẫn tiếp tục tự ém lỗi.</li><li>B sai: Extended thinking tăng chiều sâu suy luận nhưng không gỡ bỏ ràng buộc cấm báo cáo các trường hợp mô hình chưa thật sự chắc chắn.</li><li>C sai: Xóa chỉ dẫn severity mà không quy định gắn thẻ `confidence` và `severity` rõ ràng sẽ không đảm bảo đầu ra có metadata chuẩn cho khâu lọc downstream.</li>
+                </ul>
+            </div>
+        </div>
+    </article>
+    
+    <article class="question-card" id="q127" data-search="claude code cli · enforcing --max-turns and --max-budget-usd you are integrating claude code into your continuous integration/continuous deployment (ci/cd) pipeline. the system runs automated code reviews, generates test cases, and provides feedback on pull requests. you need to design prompts that provide actionable feedback and minimize false positives.during initial testing of your automated review pipeline, you notice that reviews of large prs (50+ files changed) occasionally take over 20 minutes and cost $8-$12 each due to extended agentic loops – claude reads files, runs analysis tools, and iterates repeatedly. your team needs each invocation to stop automatically once it reaches a fixed number of iterations and a fixed dollar amount, enforced by claude code itself rather than by an external job runner.
+
+which configuration change directly enforces both limits per invocation? trong quá trình kiểm thử ban đầu của pipeline review tự động, bạn nhận thấy việc review các pr lớn (hơn 50 file bị thay đổi) đôi khi mất hơn 20 phút và tốn $8–$12 mỗi lượt do các vòng lặp agentic kéo dài – claude đọc file, chạy công cụ phân tích và lặp lại nhiều lần. nhóm của bạn cần mỗi lần gọi tự dừng ngay khi đạt tới một số lượt lặp cố định và một mức chi phí usd cố định, do chính claude code thực thi chứ không phải do job runner bên ngoài.
+
+thay đổi cấu hình nào trực tiếp áp đặt cả hai giới hạn này cho từng lần gọi?">
+        <div class="card-header">
+            <div class="q-meta">
+                <span class="q-number">Câu 127</span>
+                <span class="q-sub">Hiển thị 7/14 trên trang</span>
+                <span class="q-topic">Claude Code CLI · Enforcing --max-turns and --max-budget-usd</span>
+            </div>
+            <span class="status-pill" id="status-q127">Chưa chọn</span>
+        </div>
+        
+        <div class="en-question">You are integrating Claude Code into your Continuous Integration/Continuous Deployment (CI/CD) pipeline. The system runs automated code reviews, generates test cases, and provides feedback on pull requests. You need to design prompts that provide actionable feedback and minimize false positives.During initial testing of your automated review pipeline, you notice that reviews of large PRs (50+ files changed) occasionally take over 20 minutes and cost $8-$12 each due to extended agentic loops – Claude reads files, runs analysis tools, and iterates repeatedly. Your team needs each invocation to stop automatically once it reaches a fixed number of iterations and a fixed dollar amount, enforced by Claude Code itself rather than by an external job runner.<br><br>Which configuration change directly enforces both limits per invocation?</div>
+        
+        <div class="options-list">
+            
+        <label class="option-item" data-q="127" data-opt="A" data-correct="false">
+            <input type="radio" name="q_127" value="A" onchange="selectOption(127, 'A', 'B')">
+            <span class="opt-badge">A</span>
+            <span class="opt-text">Set `--permission-mode dontAsk` to automatically deny any tool permission requests that are not explicitly allowed.</span>
+        </label>
+        
+        <label class="option-item" data-q="127" data-opt="B" data-correct="true">
+            <input type="radio" name="q_127" value="B" onchange="selectOption(127, 'B', 'B')">
+            <span class="opt-badge">B</span>
+            <span class="opt-text">Add `--max-turns 10 --max-budget-usd 2.00` to the `claude -p` invocation to bound iterations and spend.</span>
+        </label>
+        
+        <label class="option-item" data-q="127" data-opt="C" data-correct="false">
+            <input type="radio" name="q_127" value="C" onchange="selectOption(127, 'C', 'B')">
+            <span class="opt-badge">C</span>
+            <span class="opt-text">Switch the `--model` flag to a smaller, less expensive model so each iteration uses fewer tokens and reduces per-invocation cost.</span>
+        </label>
+        
+        <label class="option-item" data-q="127" data-opt="D" data-correct="false">
+            <input type="radio" name="q_127" value="D" onchange="selectOption(127, 'D', 'B')">
+            <span class="opt-badge">D</span>
+            <span class="opt-text">Set `timeout-minutes: 5` on the GitHub Actions job step and monitor per-run spend via the Anthropic Console usage dashboard.</span>
+        </label>
+        
+        </div>
+        
+        <div class="card-actions">
+            <button type="button" class="btn-toggle" onclick="toggleAnswer(127)" id="btn-q127">
+                ▶ Xem bản dịch &amp; Giải thích đáp án
+            </button>
+            <span class="quick-feedback" id="fb-q127"></span>
+        </div>
+        
+        <div class="answer-panel" id="panel-q127" style="display: none;">
+            <div class="answer-banner">
+                <strong>Đáp án đúng: B</strong>
+            </div>
+            
+            <div class="explain-block">
+                <h4>1. Bản dịch Câu hỏi</h4>
+                <p>Trong quá trình kiểm thử ban đầu của pipeline review tự động, bạn nhận thấy việc review các PR lớn (hơn 50 file bị thay đổi) đôi khi mất hơn 20 phút và tốn $8–$12 mỗi lượt do các vòng lặp agentic kéo dài – Claude đọc file, chạy công cụ phân tích và lặp lại nhiều lần. Nhóm của bạn cần mỗi lần gọi tự dừng ngay khi đạt tới một số lượt lặp cố định và một mức chi phí USD cố định, do chính Claude Code thực thi chứ không phải do job runner bên ngoài.<br><br>Thay đổi cấu hình nào trực tiếp áp đặt cả hai giới hạn này cho từng lần gọi?</p>
+            </div>
+            
+            <div class="explain-block">
+                <h4>2. Bản dịch Các lựa chọn</h4>
+                <ul class="vi-options-list">
+                    <li><strong>A.</strong> Đặt `--permission-mode dontAsk` để tự động từ chối mọi yêu cầu cấp quyền công cụ không nằm trong tập được phép tường minh.</li><li class="vi-opt-correct"><strong>B.</strong> Thêm `--max-turns 10 --max-budget-usd 2.00` vào câu lệnh `claude -p` để giới hạn số lượt lặp và ngân sách chi tiêu. <span class="tag-correct">Đáp án đúng</span></li><li><strong>C.</strong> Đổi cờ `--model` sang một mô hình nhỏ hơn, rẻ hơn để mỗi lượt lặp dùng ít token hơn và giảm chi phí mỗi lần gọi.</li><li><strong>D.</strong> Đặt `timeout-minutes: 5` trên bước job của GitHub Actions và theo dõi chi phí từng lượt chạy qua trang dashboard sử dụng trên Anthropic Console.</li>
+                </ul>
+            </div>
+            
+            <div class="explain-block">
+                <h4>3. Vì sao đáp án B đúng?</h4>
+                <p>Hai tham số CLI `--max-turns` và `--max-budget-usd` cho phép chính Claude Code tự động ngắt thực thi khi chạm trần số lượt lặp (turns) hoặc trần chi phí USD trong từng lần gọi `claude -p`.</p>
+            </div>
+            
+            <div class="explain-block">
+                <h4>4. Vì sao các đáp án khác sai / chưa tối ưu?</h4>
+                <ul class="wrong-list">
+                    <li>A sai: `--permission-mode dontAsk` chỉ kiểm soát quyền chạy tool, không giới hạn số lượt lặp hay chi phí USD.</li><li>C sai: Đổi model nhỏ hơn chỉ giảm chi phí tương đối mỗi token, không áp trần cứng về số lượt lặp hoặc ngân sách USD.</li><li>D sai: `timeout-minutes: 5` là cơ chế ngắt từ runner bên ngoài (GitHub Actions) và chỉ giới hạn theo thời gian phút chứ không chặn theo số lượt hay mức USD trực tiếp.</li>
+                </ul>
+            </div>
+        </div>
+    </article>
+    
+    <article class="question-card" id="q128" data-search="managed code review · configuring review.md at repository root you are integrating claude code into your continuous integration/continuous deployment (ci/cd) pipeline. the system runs automated code reviews, generates test cases, and provides feedback on pull requests. you need to design prompts that provide actionable feedback and minimize false positives.in addition to your ci pipeline, your organization has enabled claude&#x27;s managed code review (via the claude github app) on this repository, and reviews run automatically on every pr. reviews average 18 findings per pr. developer feedback reveals three categories of unwanted noise: (1) style and formatting issues already caught automatically by linters in ci, (2) findings on auto-generated template code under `src/gen/`, and (3) rendering helper patterns that are intentional architectural conventions but get flagged as common anti-patterns. only about 4 findings per pr are genuine logic bugs.
+
+what is the most effective way to reduce this noise while preserving detection of real issues? ngoài pipeline ci ra, tổ chức của bạn đã bật tính năng claude&#x27;s managed code review (qua claude github app) trên repository này và các lượt review chạy tự động trên mỗi pr. trung bình mỗi pr có khoảng 18 phát hiện (findings). phản hồi từ lập trình viên cho thấy có ba nhóm nhiễu không mong muốn: (1) lỗi style và định dạng vốn đã được linter kiểm tra tự động trong ci, (2) các phát hiện trên mã template tự sinh nằm dưới thư mục `src/gen/`, và (3) các rendering helper pattern vốn là quy ước kiến trúc có chủ đích của dự án nhưng bị gắn cờ vì trông giống anti-pattern phổ biến. chỉ có khoảng 4 phát hiện mỗi pr là lỗi logic thực sự.
+
+cách hiệu quả nhất để giảm nhiễu này mà vẫn giữ được khả năng phát hiện các vấn đề thực sự là gì?">
+        <div class="card-header">
+            <div class="q-meta">
+                <span class="q-number">Câu 128</span>
+                <span class="q-sub">Hiển thị 8/14 trên trang</span>
+                <span class="q-topic">Managed Code Review · Configuring REVIEW.md at Repository Root</span>
+            </div>
+            <span class="status-pill" id="status-q128">Chưa chọn</span>
+        </div>
+        
+        <div class="en-question">You are integrating Claude Code into your Continuous Integration/Continuous Deployment (CI/CD) pipeline. The system runs automated code reviews, generates test cases, and provides feedback on pull requests. You need to design prompts that provide actionable feedback and minimize false positives.In addition to your CI pipeline, your organization has enabled Claude&#x27;s managed Code Review (via the Claude GitHub App) on this repository, and reviews run automatically on every PR. Reviews average 18 findings per PR. Developer feedback reveals three categories of unwanted noise: (1) style and formatting issues already caught automatically by linters in CI, (2) findings on auto-generated template code under `src/gen/`, and (3) rendering helper patterns that are intentional architectural conventions but get flagged as common anti-patterns. Only about 4 findings per PR are genuine logic bugs.<br><br>What is the most effective way to reduce this noise while preserving detection of real issues?</div>
+        
+        <div class="options-list">
+            
+        <label class="option-item" data-q="128" data-opt="A" data-correct="true">
+            <input type="radio" name="q_128" value="A" onchange="selectOption(128, 'A', 'A')">
+            <span class="opt-badge">A</span>
+            <span class="opt-text">Create a `REVIEW.md` file at the repository root with skip rules for CI-enforced checks and generated files, plus verification requirements that rendering-related findings cite specific lines demonstrating broken behavior.</span>
+        </label>
+        
+        <label class="option-item" data-q="128" data-opt="B" data-correct="false">
+            <input type="radio" name="q_128" value="B" onchange="selectOption(128, 'B', 'A')">
+            <span class="opt-badge">B</span>
+            <span class="opt-text">Add custom review instructions to your GitHub Actions workflow file, using the action&#x27;s `prompt` parameter to suppress lint-overlapping findings, ignore generated template code, and apply stricter evidence requirements to rendering issues.</span>
+        </label>
+        
+        <label class="option-item" data-q="128" data-opt="C" data-correct="false">
+            <input type="radio" name="q_128" value="C" onchange="selectOption(128, 'C', 'A')">
+            <span class="opt-badge">C</span>
+            <span class="opt-text">Add detailed explanations to your project&#x27;s `CLAUDE.md` file describing which patterns are intentional, that linting is handled separately by CI, and that `src/gen/` contains auto-generated template code.</span>
+        </label>
+        
+        <label class="option-item" data-q="128" data-opt="D" data-correct="false">
+            <input type="radio" name="q_128" value="D" onchange="selectOption(128, 'D', 'A')">
+            <span class="opt-badge">D</span>
+            <span class="opt-text">Configure separate GitHub Action workflow files per code area: one for generated code with findings disabled, one for rendering code with custom review instructions, and a general workflow for everything else.</span>
+        </label>
+        
+        </div>
+        
+        <div class="card-actions">
+            <button type="button" class="btn-toggle" onclick="toggleAnswer(128)" id="btn-q128">
+                ▶ Xem bản dịch &amp; Giải thích đáp án
+            </button>
+            <span class="quick-feedback" id="fb-q128"></span>
+        </div>
+        
+        <div class="answer-panel" id="panel-q128" style="display: none;">
+            <div class="answer-banner">
+                <strong>Đáp án đúng: A</strong>
+            </div>
+            
+            <div class="explain-block">
+                <h4>1. Bản dịch Câu hỏi</h4>
+                <p>Ngoài pipeline CI ra, tổ chức của bạn đã bật tính năng Claude&#x27;s managed Code Review (qua Claude GitHub App) trên repository này và các lượt review chạy tự động trên mỗi PR. Trung bình mỗi PR có khoảng 18 phát hiện (findings). Phản hồi từ lập trình viên cho thấy có ba nhóm nhiễu không mong muốn: (1) lỗi style và định dạng vốn đã được linter kiểm tra tự động trong CI, (2) các phát hiện trên mã template tự sinh nằm dưới thư mục `src/gen/`, và (3) các rendering helper pattern vốn là quy ước kiến trúc có chủ đích của dự án nhưng bị gắn cờ vì trông giống anti-pattern phổ biến. Chỉ có khoảng 4 phát hiện mỗi PR là lỗi logic thực sự.<br><br>Cách hiệu quả nhất để giảm nhiễu này mà vẫn giữ được khả năng phát hiện các vấn đề thực sự là gì?</p>
+            </div>
+            
+            <div class="explain-block">
+                <h4>2. Bản dịch Các lựa chọn</h4>
+                <ul class="vi-options-list">
+                    <li class="vi-opt-correct"><strong>A.</strong> Tạo file `REVIEW.md` ở thư mục gốc repository với các quy tắc bỏ qua cho các kiểm tra đã do CI thực thi và file sinh tự động, kèm yêu cầu xác minh rằng các phát hiện liên quan đến rendering phải trích dẫn dòng cụ thể cho thấy hành vi sai. <span class="tag-correct">Đáp án đúng</span></li><li><strong>B.</strong> Thêm hướng dẫn review tùy chỉnh vào file workflow của GitHub Actions, dùng tham số `prompt` của action để chặn các phát hiện trùng với lint, bỏ qua mã template tự sinh và áp dụng yêu cầu bằng chứng chặt chẽ hơn cho các vấn đề liên quan đến rendering.</li><li><strong>C.</strong> Thêm giải thích chi tiết vào file `CLAUDE.md` của dự án mô tả pattern nào là có chủ đích, linting được xử lý riêng bởi CI, và thư mục `src/gen/` chứa mã template tự sinh.</li><li><strong>D.</strong> Cấu hình nhiều file workflow GitHub Action riêng biệt cho từng vùng mã nguồn: một cho mã sinh tự động có tắt findings, một cho mã rendering có hướng dẫn review tùy chỉnh, và một workflow chung cho phần còn lại.</li>
+                </ul>
+            </div>
+            
+            <div class="explain-block">
+                <h4>3. Vì sao đáp án A đúng?</h4>
+                <p>Với tính năng Claude managed Code Review chạy tự động qua Claude GitHub App trên mỗi PR, file `REVIEW.md` tại gốc repository là nơi chuẩn để khai báo các quy tắc bỏ qua (`skip rules` cho linter CI, `src/gen/`) và tiêu chuẩn bằng chứng cụ thể cho các pattern đặc thù.</p>
+            </div>
+            
+            <div class="explain-block">
+                <h4>4. Vì sao các đáp án khác sai / chưa tối ưu?</h4>
+                <ul class="wrong-list">
+                    <li>B sai: Tham số `prompt` của GitHub Action workflow chỉ áp dụng cho job CI tự dựng chứ không điều khiển directly cấu hình của Claude managed Code Review qua GitHub App.</li><li>C sai: Với managed Code Review của GitHub App, quy tắc hướng dẫn riêng cho review PR được đặt trong `REVIEW.md` ở root repo thay vì chỉ ghi chung trong `CLAUDE.md`.</li><li>D sai: Chia thành nhiều GitHub Action workflow riêng lẻ không cấu hình trực tiếp managed Code Review của GitHub App và làm phức tạp hóa việc quản lý.</li>
+                </ul>
+            </div>
+        </div>
+    </article>
+    
+    <article class="question-card" id="q129" data-search="automated code review · splitting specialized review passes to avoid recall trade-offs you are integrating claude code into your continuous integration/continuous deployment (ci/cd) pipeline. the system runs automated code reviews, generates test cases, and provides feedback on pull requests. you need to design prompts that provide actionable feedback and minimize false positives.your automated review system uses a single prompt covering security issues, api design, and business logic correctness. evaluation suites show strong recall on api design findings (82%) but poor recall on business logic edge cases in quiz scoring (34%). when you add few-shot examples of logic bugs to the prompt, logic recall improves to 41% while api design recall drops to 68%.
+
+how should you address this trade-off to improve detection across both categories? hệ thống review tự động của bạn dùng một prompt duy nhất bao phủ các vấn đề bảo mật, thiết kế api và tính đúng đắn của logic nghiệp vụ. bộ đánh giá (evaluation suite) cho thấy độ phủ/recall rất cao đối với các phát hiện về thiết kế api (82%), nhưng recall kém với các trường hợp biên của logic nghiệp vụ trong phần chấm điểm quiz (34%). khi bạn thêm các ví dụ few-shot về lỗi logic vào prompt, recall của logic tăng lên 41% nhưng recall của thiết kế api lại giảm xuống 68%.
+
+bạn nên xử lý sự đánh đổi (trade-off) này như thế nào để cải thiện khả năng phát hiện ở cả hai nhóm?">
+        <div class="card-header">
+            <div class="q-meta">
+                <span class="q-number">Câu 129</span>
+                <span class="q-sub">Hiển thị 9/14 trên trang</span>
+                <span class="q-topic">Automated Code Review · Splitting Specialized Review Passes to Avoid Recall Trade-Offs</span>
+            </div>
+            <span class="status-pill" id="status-q129">Chưa chọn</span>
+        </div>
+        
+        <div class="en-question">You are integrating Claude Code into your Continuous Integration/Continuous Deployment (CI/CD) pipeline. The system runs automated code reviews, generates test cases, and provides feedback on pull requests. You need to design prompts that provide actionable feedback and minimize false positives.Your automated review system uses a single prompt covering security issues, API design, and business logic correctness. Evaluation suites show strong recall on API design findings (82%) but poor recall on business logic edge cases in quiz scoring (34%). When you add few-shot examples of logic bugs to the prompt, logic recall improves to 41% while API design recall drops to 68%.<br><br>How should you address this trade-off to improve detection across both categories?</div>
+        
+        <div class="options-list">
+            
+        <label class="option-item" data-q="129" data-opt="A" data-correct="false">
+            <input type="radio" name="q_129" value="A" onchange="selectOption(129, 'A', 'B')">
+            <span class="opt-badge">A</span>
+            <span class="opt-text">Provide the entire repository as context rather than only changed files and surrounding code, giving the model deeper visibility into business logic patterns.</span>
+        </label>
+        
+        <label class="option-item" data-q="129" data-opt="B" data-correct="true">
+            <input type="radio" name="q_129" value="B" onchange="selectOption(129, 'B', 'B')">
+            <span class="opt-badge">B</span>
+            <span class="opt-text">Split the review into separate specialized prompts – one for security and API design, one for business logic – each with tailored examples, then combine findings before posting.</span>
+        </label>
+        
+        <label class="option-item" data-q="129" data-opt="C" data-correct="false">
+            <input type="radio" name="q_129" value="C" onchange="selectOption(129, 'C', 'B')">
+            <span class="opt-badge">C</span>
+            <span class="opt-text">Upgrade to a more capable model tier since stronger reasoning will handle both categories in a single prompt and eliminate the recall trade-off.</span>
+        </label>
+        
+        <label class="option-item" data-q="129" data-opt="D" data-correct="false">
+            <input type="radio" name="q_129" value="D" onchange="selectOption(129, 'D', 'B')">
+            <span class="opt-badge">D</span>
+            <span class="opt-text">Replace the few-shot examples with a detailed checklist of specific logic edge cases to verify, such as division by zero in score calculation and boundary conditions in grade thresholds.</span>
+        </label>
+        
+        </div>
+        
+        <div class="card-actions">
+            <button type="button" class="btn-toggle" onclick="toggleAnswer(129)" id="btn-q129">
+                ▶ Xem bản dịch &amp; Giải thích đáp án
+            </button>
+            <span class="quick-feedback" id="fb-q129"></span>
+        </div>
+        
+        <div class="answer-panel" id="panel-q129" style="display: none;">
+            <div class="answer-banner">
+                <strong>Đáp án đúng: B</strong>
+            </div>
+            
+            <div class="explain-block">
+                <h4>1. Bản dịch Câu hỏi</h4>
+                <p>Hệ thống review tự động của bạn dùng một prompt duy nhất bao phủ các vấn đề bảo mật, thiết kế API và tính đúng đắn của logic nghiệp vụ. Bộ đánh giá (evaluation suite) cho thấy độ phủ/recall rất cao đối với các phát hiện về thiết kế API (82%), nhưng recall kém với các trường hợp biên của logic nghiệp vụ trong phần chấm điểm quiz (34%). Khi bạn thêm các ví dụ few-shot về lỗi logic vào prompt, recall của logic tăng lên 41% nhưng recall của thiết kế API lại giảm xuống 68%.<br><br>Bạn nên xử lý sự đánh đổi (trade-off) này như thế nào để cải thiện khả năng phát hiện ở cả hai nhóm?</p>
+            </div>
+            
+            <div class="explain-block">
+                <h4>2. Bản dịch Các lựa chọn</h4>
+                <ul class="vi-options-list">
+                    <li><strong>A.</strong> Cung cấp toàn bộ repository làm ngữ cảnh thay vì chỉ các file thay đổi và mã xung quanh, giúp mô hình nhìn sâu hơn vào các pattern logic nghiệp vụ.</li><li class="vi-opt-correct"><strong>B.</strong> Tách lượt review thành các prompt chuyên biệt riêng lẻ – một cho bảo mật và thiết kế API, một cho logic nghiệp vụ – mỗi prompt có ví dụ riêng phù hợp, sau đó gộp/tổng hợp các phát hiện trước khi đăng. <span class="tag-correct">Đáp án đúng</span></li><li><strong>C.</strong> Nâng cấp lên tầng mô hình mạnh hơn vì khả năng suy luận tốt hơn sẽ xử lý được cả hai nhóm trong một prompt duy nhất và xóa bỏ sự đánh đổi recall.</li><li><strong>D.</strong> Thay các ví dụ few-shot bằng một checklist chi tiết các trường hợp biên logic cụ thể cần kiểm tra, như chia cho 0 khi tính điểm và điều kiện biên ở ngưỡng xếp loại.</li>
+                </ul>
+            </div>
+            
+            <div class="explain-block">
+                <h4>3. Vì sao đáp án B đúng?</h4>
+                <p>Khi nhồi nhiều tiêu chí và nhiều bộ ví dụ cạnh tranh nhau vào một prompt duy nhất, việc tối ưu cho mảng này dễ kéo giảm recall của mảng kia. Tách thành các lượt review với prompt và ví dụ chuyên biệt cho từng nhóm rồi gộp kết quả giúp giữ vững recall cao cho cả thiết kế API lẫn logic nghiệp vụ.</p>
+            </div>
+            
+            <div class="explain-block">
+                <h4>4. Vì sao các đáp án khác sai / chưa tối ưu?</h4>
+                <ul class="wrong-list">
+                    <li>A sai: Nhồi toàn bộ repo làm phình ngữ cảnh và tăng nhiễu, không giải quyết xung đột mục tiêu chú ý giữa các nhóm tiêu chí trong cùng một prompt.</li><li>C sai: Đổi sang mô hình lớn hơn không khắc phục triệt để sự đánh đổi khi một prompt phải gánh quá nhiều tiêu chí và ví dụ đối lập.</li><li>D sai: Checklist tĩnh dễ bỏ sót các lỗi logic ngoài danh sách và vẫn để hai nhóm tiêu chí cạnh tranh sự chú ý trong một prompt.</li>
+                </ul>
+            </div>
+        </div>
+    </article>
+    
+    <article class="question-card" id="q130" data-search="automated code review · partitioning large prs to prevent max_tokens truncation you are integrating claude code into your continuous integration/continuous deployment (ci/cd) pipeline. the system runs automated code reviews, generates test cases, and provides feedback on pull requests. you need to design prompts that provide actionable feedback and minimize false positives.your automated review system invokes the claude api for each pr, using `tool_use` with a `report_findings` tool that returns a json array of finding objects (each with `file_path`, `line_number`, `severity`, `category`, and `description`). when testing against a large pr touching 30+ files, the response hits the `max_tokens` limit and truncates mid-json, causing your pipeline&#x27;s parser to fail.
+
+what is the most effective way to handle this? hệ thống review tự động của bạn gọi claude api cho từng pr, dùng `tool_use` với tool `report_findings` trả về mảng json gồm các đối tượng finding (mỗi đối tượng có `file_path`, `line_number`, `severity`, `category` và `description`). khi kiểm thử trên một pr lớn chạm tới hơn 30 file, phản hồi chạm giới hạn `max_tokens` và đầu ra bị cắt cụt ngay giữa json, khiến bộ parse của pipeline bị lỗi.
+
+cách xử lý hiệu quả nhất cho tình huống này là gì?">
+        <div class="card-header">
+            <div class="q-meta">
+                <span class="q-number">Câu 130</span>
+                <span class="q-sub">Hiển thị 10/14 trên trang</span>
+                <span class="q-topic">Automated Code Review · Partitioning Large PRs to Prevent max_tokens Truncation</span>
+            </div>
+            <span class="status-pill" id="status-q130">Chưa chọn</span>
+        </div>
+        
+        <div class="en-question">You are integrating Claude Code into your Continuous Integration/Continuous Deployment (CI/CD) pipeline. The system runs automated code reviews, generates test cases, and provides feedback on pull requests. You need to design prompts that provide actionable feedback and minimize false positives.Your automated review system invokes the Claude API for each PR, using `tool_use` with a `report_findings` tool that returns a JSON array of finding objects (each with `file_path`, `line_number`, `severity`, `category`, and `description`). When testing against a large PR touching 30+ files, the response hits the `max_tokens` limit and truncates mid-JSON, causing your pipeline&#x27;s parser to fail.<br><br>What is the most effective way to handle this?</div>
+        
+        <div class="options-list">
+            
+        <label class="option-item" data-q="130" data-opt="A" data-correct="true">
+            <input type="radio" name="q_130" value="A" onchange="selectOption(130, 'A', 'A')">
+            <span class="opt-badge">A</span>
+            <span class="opt-text">Split the review into multiple API calls, each analyzing a subset of changed files, and merge the resulting findings arrays.</span>
+        </label>
+        
+        <label class="option-item" data-q="130" data-opt="B" data-correct="false">
+            <input type="radio" name="q_130" value="B" onchange="selectOption(130, 'B', 'A')">
+            <span class="opt-badge">B</span>
+            <span class="opt-text">Add retry logic that detects truncated JSON and re-sends the request with instructions to report only critical and high severity findings.</span>
+        </label>
+        
+        <label class="option-item" data-q="130" data-opt="C" data-correct="false">
+            <input type="radio" name="q_130" value="C" onchange="selectOption(130, 'C', 'A')">
+            <span class="opt-badge">C</span>
+            <span class="opt-text">Switch from `tool_use` to prompting Claude to return findings as a markdown list.</span>
+        </label>
+        
+        <label class="option-item" data-q="130" data-opt="D" data-correct="false">
+            <input type="radio" name="q_130" value="D" onchange="selectOption(130, 'D', 'A')">
+            <span class="opt-badge">D</span>
+            <span class="opt-text">Increase `max_tokens` to the model&#x27;s maximum and instruct Claude to keep finding descriptions under 50 words.</span>
+        </label>
+        
+        </div>
+        
+        <div class="card-actions">
+            <button type="button" class="btn-toggle" onclick="toggleAnswer(130)" id="btn-q130">
+                ▶ Xem bản dịch &amp; Giải thích đáp án
+            </button>
+            <span class="quick-feedback" id="fb-q130"></span>
+        </div>
+        
+        <div class="answer-panel" id="panel-q130" style="display: none;">
+            <div class="answer-banner">
+                <strong>Đáp án đúng: A</strong>
+            </div>
+            
+            <div class="explain-block">
+                <h4>1. Bản dịch Câu hỏi</h4>
+                <p>Hệ thống review tự động của bạn gọi Claude API cho từng PR, dùng `tool_use` với tool `report_findings` trả về mảng JSON gồm các đối tượng finding (mỗi đối tượng có `file_path`, `line_number`, `severity`, `category` và `description`). Khi kiểm thử trên một PR lớn chạm tới hơn 30 file, phản hồi chạm giới hạn `max_tokens` và đầu ra bị cắt cụt ngay giữa JSON, khiến bộ parse của pipeline bị lỗi.<br><br>Cách xử lý hiệu quả nhất cho tình huống này là gì?</p>
+            </div>
+            
+            <div class="explain-block">
+                <h4>2. Bản dịch Các lựa chọn</h4>
+                <ul class="vi-options-list">
+                    <li class="vi-opt-correct"><strong>A.</strong> Tách lượt review thành nhiều lời gọi API riêng lẻ, mỗi lời gọi phân tích một tập con các file bị thay đổi, rồi gộp các mảng findings kết quả lại. <span class="tag-correct">Đáp án đúng</span></li><li><strong>B.</strong> Thêm cơ chế retry nhận diện JSON bị cắt cụt và gửi lại request kèm chỉ dẫn chỉ báo cáo các phát hiện mức độ nghiêm trọng `critical` và `high`.</li><li><strong>C.</strong> Đổi từ `tool_use` sang nhắc Claude trả kết quả dưới dạng danh sách markdown.</li><li><strong>D.</strong> Tăng `max_tokens` lên mức tối đa của mô hình và yêu cầu Claude giữ phần mô tả từng finding dưới 50 từ.</li>
+                </ul>
+            </div>
+            
+            <div class="explain-block">
+                <h4>3. Vì sao đáp án A đúng?</h4>
+                <p>Chia nhỏ danh sách 30+ file bị thay đổi thành các nhóm file con (batches/subsets) cho nhiều lời gọi API độc lập rồi hợp nhất mảng `findings` giúp đầu ra từng lời gọi nằm gọn trong ngân sách token, đảm bảo JSON của `tool_use` luôn trọn vẹn mà không làm rơi mất các phát hiện hợp lệ.</p>
+            </div>
+            
+            <div class="explain-block">
+                <h4>4. Vì sao các đáp án khác sai / chưa tối ưu?</h4>
+                <ul class="wrong-list">
+                    <li>B sai: Chỉ lọc giữ `critical`/`high` làm mất các phát hiện mức `medium`/`low` và trên PR cực lớn vẫn có thể chạm trần `max_tokens`.</li><li>C sai: Bỏ `tool_use` sang markdown làm mất tính cấu trúc schema chặt chẽ phục vụ tự động hóa.</li><li>D sai: Cắt ngắn mô tả và tăng `max_tokens` không giải quyết triệt để khi PR chạm hàng chục file sinh ra quá nhiều object finding.</li>
+                </ul>
+            </div>
+        </div>
+    </article>
+    
+    <article class="question-card" id="q131" data-search="claude agent sdk &amp; mcp · integrating existing jira mcp server you are building developer productivity tools using the claude agent sdk. the agent helps engineers explore unfamiliar codebases, understand legacy systems, generate boilerplate code, and automate repetitive tasks. it uses the built-in tools (read, write, bash, grep, glob) and integrates with model context protocol (mcp) servers.developers frequently ask the agent to cross-reference code changes with jira tickets during review – checking ticket descriptions, acceptance criteria, and recent comments. currently this requires manual copy-pasting into the conversation. your team wants the agent to access this standard jira ticket data directly.
+
+what is the most effective approach? bạn đang xây dựng các công cụ hỗ trợ năng suất lập trình viên bằng claude agent sdk, sử dụng các built-in tools (`read`, `write`, `bash`, `grep`, `glob`) và tích hợp với các server model context protocol (mcp). lập trình viên thường yêu cầu agent đối chiếu thay đổi mã nguồn với các ticket jira trong lúc review – kiểm tra mô tả ticket, tiêu chí nghiệm thu (`acceptance criteria`) và các bình luận gần đây. hiện tại việc này phải copy-paste thủ công vào cuộc hội thoại. nhóm muốn agent truy cập trực tiếp dữ liệu ticket jira chuẩn này.
+
+cách tiếp cận hiệu quả nhất là gì?">
+        <div class="card-header">
+            <div class="q-meta">
+                <span class="q-number">Câu 131</span>
+                <span class="q-sub">Hiển thị 11/14 trên trang</span>
+                <span class="q-topic">Claude Agent SDK &amp; MCP · Integrating Existing Jira MCP Server</span>
+            </div>
+            <span class="status-pill" id="status-q131">Chưa chọn</span>
+        </div>
+        
+        <div class="en-question">You are building developer productivity tools using the Claude Agent SDK. The agent helps engineers explore unfamiliar codebases, understand legacy systems, generate boilerplate code, and automate repetitive tasks. It uses the built-in tools (Read, Write, Bash, Grep, Glob) and integrates with Model Context Protocol (MCP) servers.Developers frequently ask the agent to cross-reference code changes with Jira tickets during review – checking ticket descriptions, acceptance criteria, and recent comments. Currently this requires manual copy-pasting into the conversation. Your team wants the agent to access this standard Jira ticket data directly.<br><br>What is the most effective approach?</div>
+        
+        <div class="options-list">
+            
+        <label class="option-item" data-q="131" data-opt="A" data-correct="true">
+            <input type="radio" name="q_131" value="A" onchange="selectOption(131, 'A', 'A')">
+            <span class="opt-badge">A</span>
+            <span class="opt-text">Integrate an existing Jira MCP server that exposes tickets, comments, and metadata through discoverable tool interfaces.</span>
+        </label>
+        
+        <label class="option-item" data-q="131" data-opt="B" data-correct="false">
+            <input type="radio" name="q_131" value="B" onchange="selectOption(131, 'B', 'A')">
+            <span class="opt-badge">B</span>
+            <span class="opt-text">Use the Bash tool with `curl` commands against Jira&#x27;s REST API, including authentication headers and parsing JSON responses inline.</span>
+        </label>
+        
+        <label class="option-item" data-q="131" data-opt="C" data-correct="false">
+            <input type="radio" name="q_131" value="C" onchange="selectOption(131, 'C', 'A')">
+            <span class="opt-badge">C</span>
+            <span class="opt-text">Build a custom MCP server wrapping Jira&#x27;s API with tools designed specifically for this team&#x27;s code review workflow.</span>
+        </label>
+        
+        <label class="option-item" data-q="131" data-opt="D" data-correct="false">
+            <input type="radio" name="q_131" value="D" onchange="selectOption(131, 'D', 'A')">
+            <span class="opt-badge">D</span>
+            <span class="opt-text">Export Jira tickets to markdown files in the repository so the agent can access them using the Read tool.</span>
+        </label>
+        
+        </div>
+        
+        <div class="card-actions">
+            <button type="button" class="btn-toggle" onclick="toggleAnswer(131)" id="btn-q131">
+                ▶ Xem bản dịch &amp; Giải thích đáp án
+            </button>
+            <span class="quick-feedback" id="fb-q131"></span>
+        </div>
+        
+        <div class="answer-panel" id="panel-q131" style="display: none;">
+            <div class="answer-banner">
+                <strong>Đáp án đúng: A</strong>
+            </div>
+            
+            <div class="explain-block">
+                <h4>1. Bản dịch Câu hỏi</h4>
+                <p>Bạn đang xây dựng các công cụ hỗ trợ năng suất lập trình viên bằng Claude Agent SDK, sử dụng các built-in tools (`Read`, `Write`, `Bash`, `Grep`, `Glob`) và tích hợp với các server Model Context Protocol (MCP). Lập trình viên thường yêu cầu agent đối chiếu thay đổi mã nguồn với các ticket Jira trong lúc review – kiểm tra mô tả ticket, tiêu chí nghiệm thu (`acceptance criteria`) và các bình luận gần đây. Hiện tại việc này phải copy-paste thủ công vào cuộc hội thoại. Nhóm muốn agent truy cập trực tiếp dữ liệu ticket Jira chuẩn này.<br><br>Cách tiếp cận hiệu quả nhất là gì?</p>
+            </div>
+            
+            <div class="explain-block">
+                <h4>2. Bản dịch Các lựa chọn</h4>
+                <ul class="vi-options-list">
+                    <li class="vi-opt-correct"><strong>A.</strong> Tích hợp một Jira MCP server sẵn có cung cấp tickets, comments và metadata qua các giao diện tool có thể khám phá (`discoverable tool interfaces`). <span class="tag-correct">Đáp án đúng</span></li><li><strong>B.</strong> Dùng tool `Bash` với lệnh `curl` để gọi REST API của Jira, kèm header xác thực và tự parse phản hồi JSON ngay trong lượt chạy.</li><li><strong>C.</strong> Tự xây dựng một MCP server riêng bọc API của Jira với các tool thiết kế chuyên biệt cho quy trình code review của nhóm này.</li><li><strong>D.</strong> Xuất các ticket Jira ra file markdown trong repository để agent truy cập bằng tool `Read`.</li>
+                </ul>
+            </div>
+            
+            <div class="explain-block">
+                <h4>3. Vì sao đáp án A đúng?</h4>
+                <p>Dữ liệu ticket, acceptance criteria và comments đều là dữ liệu Jira tiêu chuẩn; tích hợp ngay một Jira MCP server sẵn có cung cấp các tool chuẩn hóa, an toàn xác thực và tái sử dụng ngay mà không tốn công tự phát triển.</p>
+            </div>
+            
+            <div class="explain-block">
+                <h4>4. Vì sao các đáp án khác sai / chưa tối ưu?</h4>
+                <ul class="wrong-list">
+                    <li>B sai: Gọi `curl` trực tiếp qua `Bash` kèm thông tin xác thực và parse JSON thủ công vừa kém an toàn vừa dễ lỗi hơn giao diện MCP tool.</li><li>C sai: Tự xây mới một custom MCP server để bọc các thao tác Jira tiêu chuẩn gây lãng phí công sức phát triển và bảo trì.</li><li>D sai: Xuất file markdown thủ công vào repo nhanh chóng bị lỗi thời so với dữ liệu Jira sống và gây rác repository.</li>
+                </ul>
+            </div>
+        </div>
+    </article>
+    
+    <article class="question-card" id="q132" data-search="claude agent sdk · incremental codebase exploration with grep &amp; read you are building developer productivity tools using the claude agent sdk. the agent helps engineers explore unfamiliar codebases, understand legacy systems, generate boilerplate code, and automate repetitive tasks. it uses the built-in tools (read, write, bash, grep, glob) and integrates with model context protocol (mcp) servers.an engineer new to the team asks the agent to help understand the authentication and authorization architecture before implementing security improvements. the codebase has over 800 files across multiple services.
+
+which exploration strategy will build understanding most effectively, given claude&#x27;s built-in tools and context limits? một kỹ sư mới vào nhóm nhờ agent giúp hiểu kiến trúc xác thực và phân quyền (`authentication and authorization architecture`) trước khi thực hiện các cải tiến bảo mật. codebase có hơn 800 file trải rộng trên nhiều dịch vụ.
+
+chiến lược khám phá nào sẽ xây dựng sự hiểu biết hiệu quả nhất, xét tới các built-in tools của claude và giới hạn ngữ cảnh (`context limits`)?">
+        <div class="card-header">
+            <div class="q-meta">
+                <span class="q-number">Câu 132</span>
+                <span class="q-sub">Hiển thị 12/14 trên trang</span>
+                <span class="q-topic">Claude Agent SDK · Incremental Codebase Exploration with Grep &amp; Read</span>
+            </div>
+            <span class="status-pill" id="status-q132">Chưa chọn</span>
+        </div>
+        
+        <div class="en-question">You are building developer productivity tools using the Claude Agent SDK. The agent helps engineers explore unfamiliar codebases, understand legacy systems, generate boilerplate code, and automate repetitive tasks. It uses the built-in tools (Read, Write, Bash, Grep, Glob) and integrates with Model Context Protocol (MCP) servers.An engineer new to the team asks the agent to help understand the authentication and authorization architecture before implementing security improvements. The codebase has over 800 files across multiple services.<br><br>Which exploration strategy will build understanding most effectively, given Claude&#x27;s built-in tools and context limits?</div>
+        
+        <div class="options-list">
+            
+        <label class="option-item" data-q="132" data-opt="A" data-correct="false">
+            <input type="radio" name="q_132" value="A" onchange="selectOption(132, 'A', 'B')">
+            <span class="opt-badge">A</span>
+            <span class="opt-text">Read all files containing &quot;auth&quot;, &quot;login&quot;, &quot;permission&quot;, or &quot;token&quot; in their contents or filenames.</span>
+        </label>
+        
+        <label class="option-item" data-q="132" data-opt="B" data-correct="true">
+            <input type="radio" name="q_132" value="B" onchange="selectOption(132, 'B', 'B')">
+            <span class="opt-badge">B</span>
+            <span class="opt-text">Use Grep to find authentication entry points, read those files, then follow import statements and function calls to map the auth flow incrementally.</span>
+        </label>
+        
+        <label class="option-item" data-q="132" data-opt="C" data-correct="false">
+            <input type="radio" name="q_132" value="C" onchange="selectOption(132, 'C', 'B')">
+            <span class="opt-badge">C</span>
+            <span class="opt-text">Spawn parallel subagents to explore different services simultaneously, then synthesize their findings into an architectural overview.</span>
+        </label>
+        
+        <label class="option-item" data-q="132" data-opt="D" data-correct="false">
+            <input type="radio" name="q_132" value="D" onchange="selectOption(132, 'D', 'B')">
+            <span class="opt-badge">D</span>
+            <span class="opt-text">Read the CLAUDE.md and README files first, then ask the engineer to specify which 10-15 files are most important for understanding authentication.</span>
+        </label>
+        
+        </div>
+        
+        <div class="card-actions">
+            <button type="button" class="btn-toggle" onclick="toggleAnswer(132)" id="btn-q132">
+                ▶ Xem bản dịch &amp; Giải thích đáp án
+            </button>
+            <span class="quick-feedback" id="fb-q132"></span>
+        </div>
+        
+        <div class="answer-panel" id="panel-q132" style="display: none;">
+            <div class="answer-banner">
+                <strong>Đáp án đúng: B</strong>
+            </div>
+            
+            <div class="explain-block">
+                <h4>1. Bản dịch Câu hỏi</h4>
+                <p>Một kỹ sư mới vào nhóm nhờ agent giúp hiểu kiến trúc xác thực và phân quyền (`authentication and authorization architecture`) trước khi thực hiện các cải tiến bảo mật. Codebase có hơn 800 file trải rộng trên nhiều dịch vụ.<br><br>Chiến lược khám phá nào sẽ xây dựng sự hiểu biết hiệu quả nhất, xét tới các built-in tools của Claude và giới hạn ngữ cảnh (`context limits`)?</p>
+            </div>
+            
+            <div class="explain-block">
+                <h4>2. Bản dịch Các lựa chọn</h4>
+                <ul class="vi-options-list">
+                    <li><strong>A.</strong> Đọc tất cả các file có chứa &quot;auth&quot;, &quot;login&quot;, &quot;permission&quot;, hoặc &quot;token&quot; trong nội dung hoặc tên file.</li><li class="vi-opt-correct"><strong>B.</strong> Dùng `Grep` để tìm các điểm vào (`entry points`) của xác thực, đọc các file đó, rồi lần theo các câu lệnh import và lời gọi hàm để lập bản đồ luồng xác thực từng bước (`incrementally`). <span class="tag-correct">Đáp án đúng</span></li><li><strong>C.</strong> Khởi chạy các subagent song song để khám phá các dịch vụ khác nhau đồng thời, sau đó tổng hợp phát hiện của chúng thành một bức tranh kiến trúc tổng quan.</li><li><strong>D.</strong> Đọc các file `CLAUDE.md` và `README` trước, rồi nhờ kỹ sư chỉ định 10–15 file quan trọng nhất để hiểu hệ thống xác thực.</li>
+                </ul>
+            </div>
+            
+            <div class="explain-block">
+                <h4>3. Vì sao đáp án B đúng?</h4>
+                <p>Trên codebase 800+ file với giới hạn context window, bắt đầu bằng `Grep` tìm entry points rồi đọc có chọn lọc và lần theo `imports` và lời gọi hàm từng bước giúp xây dựng bản đồ luồng xác thực mạch lạc, tiết kiệm token mà không làm tràn ngữ cảnh.</p>
+            </div>
+            
+            <div class="explain-block">
+                <h4>4. Vì sao các đáp án khác sai / chưa tối ưu?</h4>
+                <ul class="wrong-list">
+                    <li>A sai: Đọc tất cả file khớp từ khóa phổ biến như &quot;auth&quot; hay &quot;token&quot; trong repo 800+ file sẽ làm tràn context window nhanh chóng.</li><li>C sai: Chia subagent khám phá rời rạc từng dịch vụ khó lần theo mạch luồng xác thực liên dịch vụ một cách có hệ thống bằng khám phá gia tăng từ entry points.</li><li>D sai: Kỹ sư mới vào nhóm đang nhờ agent khám phá giúp nên không thể tự chỉ định trước 10–15 file quan trọng nhất.</li>
+                </ul>
+            </div>
+        </div>
+    </article>
+    
+    <article class="question-card" id="q133" data-search="mcp architecture · exposing content catalogs via mcp resources you are building developer productivity tools using the claude agent sdk. the agent helps engineers explore unfamiliar codebases, understand legacy systems, generate boilerplate code, and automate repetitive tasks. it uses the built-in tools (read, write, bash, grep, glob) and integrates with model context protocol (mcp) servers.your agent connects to three mcp servers: an issue tracker (`search_issues`, `get_issue`, `create_comment`), a documentation wiki (`search_docs`, `get_page`, `list_spaces`), and a database explorer (`run_query`, `get_schema`, `list_databases`). when developers ask cross-system questions like &quot;which database tables are affected by the auth refactor in proj-1234?&quot;, monitoring shows the agent makes 8-10 sequential tool calls, frequently making exploratory calls because it lacks visibility into what content each server holds, and exhausting context space before completing complex investigations.
+
+what architectural change best leverages mcp capabilities to solve these issues? agent của bạn kết nối tới ba mcp server: một issue tracker (`search_issues`, `get_issue`, `create_comment`), một documentation wiki (`search_docs`, `get_page`, `list_spaces`), và một database explorer (`run_query`, `get_schema`, `list_databases`). khi lập trình viên đặt câu hỏi liên hệ thống như &quot;những bảng cơ sở dữ liệu nào bị ảnh hưởng bởi đợt refactor xác thực trong proj-1234?&quot;, giám sát cho thấy agent thực hiện 8–10 lời gọi tool tuần tự, thường xuyên gọi thăm dò vì thiếu khả năng nhìn thấy nội dung mà từng server chứa, và cạn kiệt không gian ngữ cảnh trước khi hoàn tất các cuộc điều tra phức tạp.
+
+thay đổi kiến trúc nào tận dụng tốt nhất khả năng của mcp để giải quyết các vấn đề này?">
+        <div class="card-header">
+            <div class="q-meta">
+                <span class="q-number">Câu 133</span>
+                <span class="q-sub">Hiển thị 13/14 trên trang</span>
+                <span class="q-topic">MCP Architecture · Exposing Content Catalogs via MCP Resources</span>
+            </div>
+            <span class="status-pill" id="status-q133">Chưa chọn</span>
+        </div>
+        
+        <div class="en-question">You are building developer productivity tools using the Claude Agent SDK. The agent helps engineers explore unfamiliar codebases, understand legacy systems, generate boilerplate code, and automate repetitive tasks. It uses the built-in tools (Read, Write, Bash, Grep, Glob) and integrates with Model Context Protocol (MCP) servers.Your agent connects to three MCP servers: an issue tracker (`search_issues`, `get_issue`, `create_comment`), a documentation wiki (`search_docs`, `get_page`, `list_spaces`), and a database explorer (`run_query`, `get_schema`, `list_databases`). When developers ask cross-system questions like &quot;Which database tables are affected by the auth refactor in PROJ-1234?&quot;, monitoring shows the agent makes 8-10 sequential tool calls, frequently making exploratory calls because it lacks visibility into what content each server holds, and exhausting context space before completing complex investigations.<br><br>What architectural change best leverages MCP capabilities to solve these issues?</div>
+        
+        <div class="options-list">
+            
+        <label class="option-item" data-q="133" data-opt="A" data-correct="false">
+            <input type="radio" name="q_133" value="A" onchange="selectOption(133, 'A', 'B')">
+            <span class="opt-badge">A</span>
+            <span class="opt-text">Add an orchestrator that routes queries to a single server based on keywords.</span>
+        </label>
+        
+        <label class="option-item" data-q="133" data-opt="B" data-correct="true">
+            <input type="radio" name="q_133" value="B" onchange="selectOption(133, 'B', 'B')">
+            <span class="opt-badge">B</span>
+            <span class="opt-text">Expose each server&#x27;s content catalog as MCP resources – issue summaries, doc hierarchy, database schemas.</span>
+        </label>
+        
+        <label class="option-item" data-q="133" data-opt="C" data-correct="false">
+            <input type="radio" name="q_133" value="C" onchange="selectOption(133, 'C', 'B')">
+            <span class="opt-badge">C</span>
+            <span class="opt-text">Combine all three servers into a unified MCP server with cross-referencing capabilities.</span>
+        </label>
+        
+        <label class="option-item" data-q="133" data-opt="D" data-correct="false">
+            <input type="radio" name="q_133" value="D" onchange="selectOption(133, 'D', 'B')">
+            <span class="opt-badge">D</span>
+            <span class="opt-text">Add a `prepare_investigation` tool to each server that accepts natural language queries and returns relevant content summaries.</span>
+        </label>
+        
+        </div>
+        
+        <div class="card-actions">
+            <button type="button" class="btn-toggle" onclick="toggleAnswer(133)" id="btn-q133">
+                ▶ Xem bản dịch &amp; Giải thích đáp án
+            </button>
+            <span class="quick-feedback" id="fb-q133"></span>
+        </div>
+        
+        <div class="answer-panel" id="panel-q133" style="display: none;">
+            <div class="answer-banner">
+                <strong>Đáp án đúng: B</strong>
+            </div>
+            
+            <div class="explain-block">
+                <h4>1. Bản dịch Câu hỏi</h4>
+                <p>Agent của bạn kết nối tới ba MCP server: một issue tracker (`search_issues`, `get_issue`, `create_comment`), một documentation wiki (`search_docs`, `get_page`, `list_spaces`), và một database explorer (`run_query`, `get_schema`, `list_databases`). Khi lập trình viên đặt câu hỏi liên hệ thống như &quot;Những bảng cơ sở dữ liệu nào bị ảnh hưởng bởi đợt refactor xác thực trong PROJ-1234?&quot;, giám sát cho thấy agent thực hiện 8–10 lời gọi tool tuần tự, thường xuyên gọi thăm dò vì thiếu khả năng nhìn thấy nội dung mà từng server chứa, và cạn kiệt không gian ngữ cảnh trước khi hoàn tất các cuộc điều tra phức tạp.<br><br>Thay đổi kiến trúc nào tận dụng tốt nhất khả năng của MCP để giải quyết các vấn đề này?</p>
+            </div>
+            
+            <div class="explain-block">
+                <h4>2. Bản dịch Các lựa chọn</h4>
+                <ul class="vi-options-list">
+                    <li><strong>A.</strong> Thêm một orchestrator định tuyến câu hỏi tới một server duy nhất dựa trên từ khóa.</li><li class="vi-opt-correct"><strong>B.</strong> Phơi bày danh mục nội dung (`content catalog`) của từng server dưới dạng các MCP resources – tóm tắt issue, hệ thống phân cấp tài liệu, schema cơ sở dữ liệu. <span class="tag-correct">Đáp án đúng</span></li><li><strong>C.</strong> Gộp cả ba server thành một MCP server hợp nhất có khả năng tham chiếu chéo.</li><li><strong>D.</strong> Thêm một tool `prepare_investigation` vào từng server nhận câu hỏi ngôn ngữ tự nhiên và trả về tóm tắt nội dung liên quan.</li>
+                </ul>
+            </div>
+            
+            <div class="explain-block">
+                <h4>3. Vì sao đáp án B đúng?</h4>
+                <p>Trong MCP, **Resources** sinh ra để cung cấp dữ liệu tham chiếu/ngữ cảnh tĩnh hoặc bán cấu trúc (như danh mục nội dung, cây tài liệu, schema cơ sở dữ liệu) để mô hình nhìn thấy trước cấu trúc dữ liệu từng server, giảm hẳn các lượt gọi tool thăm dò mò mẫm và tiết kiệm context window.</p>
+            </div>
+            
+            <div class="explain-block">
+                <h4>4. Vì sao các đáp án khác sai / chưa tối ưu?</h4>
+                <ul class="wrong-list">
+                    <li>A sai: Câu hỏi liên hệ thống đòi hỏi phối hợp cả ba nguồn (issue + wiki + database), định tuyến vào một server duy nhất theo từ khóa không thể trả lời trọn vẹn.</li><li>C sai: Gộp ba server thành một không giải quyết việc agent thiếu bản đồ nội dung ban đầu để tránh gọi thăm dò nhiều bước.</li><li>D sai: Thêm tool ngôn ngữ tự nhiên trung gian làm tăng số lượt gọi tool và độ phức tạp thay vì dùng chuẩn MCP resources sẵn có.</li>
+                </ul>
+            </div>
+        </div>
+    </article>
+    
+    <article class="question-card" id="q134" data-search="claude agent sdk · content search with grep vs glob, bash, read you are building developer productivity tools using the claude agent sdk. the agent helps engineers explore unfamiliar codebases, understand legacy systems, generate boilerplate code, and automate repetitive tasks. it uses the built-in tools (read, write, bash, grep, glob) and integrates with model context protocol (mcp) servers.you&#x27;re building a security scanning workflow.
+
+when engineers need to locate all occurrences of a dangerous function like eval() across a large codebase, which tool should your agent use for content search? bạn đang xây dựng một quy trình quét bảo mật (security scanning workflow).
+
+khi kỹ sư cần xác định tất cả các vị trí xuất hiện của một hàm nguy hiểm như `eval()` trên toàn bộ codebase lớn, agent của bạn nên sử dụng công cụ nào để tìm kiếm nội dung (`content search`)?">
+        <div class="card-header">
+            <div class="q-meta">
+                <span class="q-number">Câu 134</span>
+                <span class="q-sub">Hiển thị 14/14 trên trang</span>
+                <span class="q-topic">Claude Agent SDK · Content Search with Grep vs Glob, Bash, Read</span>
+            </div>
+            <span class="status-pill" id="status-q134">Chưa chọn</span>
+        </div>
+        
+        <div class="en-question">You are building developer productivity tools using the Claude Agent SDK. The agent helps engineers explore unfamiliar codebases, understand legacy systems, generate boilerplate code, and automate repetitive tasks. It uses the built-in tools (Read, Write, Bash, Grep, Glob) and integrates with Model Context Protocol (MCP) servers.You&#x27;re building a security scanning workflow.<br><br>When engineers need to locate all occurrences of a dangerous function like eval() across a large codebase, which tool should your agent use for content search?</div>
+        
+        <div class="options-list">
+            
+        <label class="option-item" data-q="134" data-opt="A" data-correct="false">
+            <input type="radio" name="q_134" value="A" onchange="selectOption(134, 'A', 'D')">
+            <span class="opt-badge">A</span>
+            <span class="opt-text">Use Glob with a pattern like `**/*eval*` to find files, then Read each matching file.</span>
+        </label>
+        
+        <label class="option-item" data-q="134" data-opt="B" data-correct="false">
+            <input type="radio" name="q_134" value="B" onchange="selectOption(134, 'B', 'D')">
+            <span class="opt-badge">B</span>
+            <span class="opt-text">Use Bash to run `Is -R | grep eval` to recursively list files containing eval.</span>
+        </label>
+        
+        <label class="option-item" data-q="134" data-opt="C" data-correct="false">
+            <input type="radio" name="q_134" value="C" onchange="selectOption(134, 'C', 'D')">
+            <span class="opt-badge">C</span>
+            <span class="opt-text">Read the project&#x27;s main entry file and follow import statements to trace where eval might be used.</span>
+        </label>
+        
+        <label class="option-item" data-q="134" data-opt="D" data-correct="true">
+            <input type="radio" name="q_134" value="D" onchange="selectOption(134, 'D', 'D')">
+            <span class="opt-badge">D</span>
+            <span class="opt-text">Use Grep to search for the pattern &quot;eval(&quot; across all files in the codebase.</span>
+        </label>
+        
+        </div>
+        
+        <div class="card-actions">
+            <button type="button" class="btn-toggle" onclick="toggleAnswer(134)" id="btn-q134">
+                ▶ Xem bản dịch &amp; Giải thích đáp án
+            </button>
+            <span class="quick-feedback" id="fb-q134"></span>
+        </div>
+        
+        <div class="answer-panel" id="panel-q134" style="display: none;">
+            <div class="answer-banner">
+                <strong>Đáp án đúng: D</strong>
+            </div>
+            
+            <div class="explain-block">
+                <h4>1. Bản dịch Câu hỏi</h4>
+                <p>Bạn đang xây dựng một quy trình quét bảo mật (security scanning workflow).<br><br>Khi kỹ sư cần xác định tất cả các vị trí xuất hiện của một hàm nguy hiểm như `eval()` trên toàn bộ codebase lớn, agent của bạn nên sử dụng công cụ nào để tìm kiếm nội dung (`content search`)?</p>
+            </div>
+            
+            <div class="explain-block">
+                <h4>2. Bản dịch Các lựa chọn</h4>
+                <ul class="vi-options-list">
+                    <li><strong>A.</strong> Dùng `Glob` với mẫu như `**/*eval*` để tìm file, sau đó dùng `Read` đọc từng file khớp.</li><li><strong>B.</strong> Dùng `Bash` chạy lệnh `ls -R | grep eval` để liệt kê đệ quy các file chứa `eval`.</li><li><strong>C.</strong> Đọc file điểm vào chính (main entry file) của dự án và lần theo các câu lệnh import để truy vết nơi `eval` có thể được dùng.</li><li class="vi-opt-correct"><strong>D.</strong> Dùng `Grep` để tìm kiếm mẫu chuỗi `&quot;eval(&quot;` trên tất cả các file trong codebase. <span class="tag-correct">Đáp án đúng</span></li>
+                </ul>
+            </div>
+            
+            <div class="explain-block">
+                <h4>3. Vì sao đáp án D đúng?</h4>
+                <p>`Grep` là built-in tool chuyên dụng của Claude Agent SDK cho việc tìm kiếm mẫu nội dung (`content search`) bên trong mã nguồn trên toàn bộ codebase, trả về chính xác file và dòng chứa `eval(`.</p>
+            </div>
+            
+            <div class="explain-block">
+                <h4>4. Vì sao các đáp án khác sai / chưa tối ưu?</h4>
+                <ul class="wrong-list">
+                    <li>A sai: `Glob` chỉ khớp theo **tên file / đường dẫn**, nên mẫu `**/*eval*` sẽ bỏ sót toàn bộ các file có tên bình thường (như `utils.js`, `parser.py`) nhưng bên trong có gọi `eval()`.</li><li>B sai: `ls -R | grep eval` chỉ lọc theo **tên file** được liệt kê bởi `ls -R` chứ không tìm trong nội dung file, đồng thời dùng `Bash` cho tác vụ tìm kiếm nội dung thay vì built-in `Grep` là kém tối ưu.</li><li>C sai: Lần theo import từ file chính dễ bỏ sót các file độc lập, script phụ, dynamic imports hoặc module ít dùng nhưng vẫn chứa `eval()`.</li>
+                </ul>
+            </div>
+        </div>
+    </article>
+    
+    </main>
+
+    <footer>
+        Anthropic CCA-F Practice Set · Trọn bộ Câu 121–134 (Lesson 7 · 1/14 – 14/14) · Hỗ trợ tự luyện tập &amp; ôn thi
+    </footer>
+</div>
+
+<script>
+const userAnswers = {};
+const totalQuestions = 14;
+
+function selectOption(qnum, selected, correct) {
+    userAnswers[qnum] = { selected, correct, isCorrect: selected === correct };
+    const items = document.querySelectorAll(`.option-item[data-q="${qnum}"]`);
+    items.forEach(item => {
+        item.classList.remove('selected-correct', 'selected-wrong', 'reveal-correct');
+        const opt = item.getAttribute('data-opt');
+        if (opt === selected) {
+            if (selected === correct) {
+                item.classList.add('selected-correct');
+            } else {
+                item.classList.add('selected-wrong');
+            }
+        } else if (opt === correct && selected !== correct) {
+            item.classList.add('reveal-correct');
+        }
+    });
+
+    const pill = document.getElementById(`status-q${qnum}`);
+    const fb = document.getElementById(`fb-q${qnum}`);
+    const chip = document.getElementById(`nav-q${qnum}`);
+
+    pill.classList.remove('correct', 'wrong');
+    chip.classList.remove('done-correct', 'done-wrong');
+
+    if (selected === correct) {
+        pill.textContent = `Đúng (${selected})`;
+        pill.classList.add('correct');
+        fb.style.color = '#15803d';
+        fb.textContent = `✓ Chính xác! Đáp án đúng là ${correct}.`;
+        chip.classList.add('done-correct');
+    } else {
+        pill.textContent = `Sai (Chọn ${selected} · Đúng ${correct})`;
+        pill.classList.add('wrong');
+        fb.style.color = '#b91c1c';
+        fb.textContent = `✗ Chưa đúng. Bạn chọn ${selected}, đáp án đúng là ${correct}.`;
+        chip.classList.add('done-wrong');
+    }
+
+    updateStats();
+}
+
+function updateStats() {
+    const answered = Object.keys(userAnswers).length;
+    const correctCount = Object.values(userAnswers).filter(x => x.isCorrect).length;
+    document.getElementById('statsBar').innerHTML = `Đã trả lời: <strong>${answered} / ${totalQuestions}</strong> câu · Đúng: <strong>${correctCount}</strong> câu`;
+}
+
+function toggleAnswer(qnum) {
+    const panel = document.getElementById(`panel-q${qnum}`);
+    const btn = document.getElementById(`btn-q${qnum}`);
+    const isHidden = panel.style.display === 'none';
+    panel.style.display = isHidden ? 'block' : 'none';
+    btn.textContent = isHidden ? '▼ Ẩn bản dịch & Giải thích đáp án' : '▶ Xem bản dịch & Giải thích đáp án';
+}
+
+function toggleAllAnswers(show) {
+    document.querySelectorAll('.answer-panel').forEach(panel => {
+        panel.style.display = show ? 'block' : 'none';
+    });
+    document.querySelectorAll('.btn-toggle').forEach(btn => {
+        btn.textContent = show ? '▼ Ẩn bản dịch & Giải thích đáp án' : '▶ Xem bản dịch & Giải thích đáp án';
+    });
+}
+
+function resetSelections() {
+    for (const key in userAnswers) delete userAnswers[key];
+    document.querySelectorAll('input[type="radio"]').forEach(r => r.checked = false);
+    document.querySelectorAll('.option-item').forEach(item => {
+        item.classList.remove('selected-correct', 'selected-wrong', 'reveal-correct');
+    });
+    document.querySelectorAll('.status-pill').forEach(pill => {
+        pill.textContent = 'Chưa chọn';
+        pill.classList.remove('correct', 'wrong');
+    });
+    document.querySelectorAll('.quick-feedback').forEach(fb => fb.textContent = '');
+    document.querySelectorAll('.nav-chip').forEach(chip => chip.classList.remove('done-correct', 'done-wrong'));
+    updateStats();
+}
+
+function filterQuestions() {
+    const kw = document.getElementById('searchInput').value.trim().toLowerCase();
+    document.querySelectorAll('.question-card').forEach(card => {
+        const hay = card.getAttribute('data-search') || '';
+        card.style.display = (!kw || hay.includes(kw)) ? 'block' : 'none';
+    });
+}
+</script>
+</body>
+</html>
